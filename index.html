@@ -191,10 +191,10 @@ const LG={
 for(const k of['nfl','nhl','mlb'])LG[k].stand=1;
 const SOC=['epl','ucl','laliga','mls'];
 const ALLK=['nfl','cfb','nba','cbb','nhl','mlb','epl','f1'];
-const TABS=[['all','All sports'],['nfl','NFL'],['cfb','College Football'],['nba','NBA'],['cbb','College Basketball'],['nhl','NHL'],['mlb','MLB'],['soccer','Soccer'],['f1','Formula 1']];
+const TABS=[['all','All sports'],['favs','★ Favorites'],['nfl','NFL'],['cfb','College Football'],['nba','NBA'],['cbb','College Basketball'],['nhl','NHL'],['mlb','MLB'],['soccer','Soccer'],['f1','Formula 1']];
 const W='https://site.web.api.espn.com/apis/v2/sports/';
 let FAV={},FAVP={};try{FAV=JSON.parse(localStorage.getItem('sd-fav')||'{}');FAVP=JSON.parse(localStorage.getItem('sd-favp')||'{}')}catch(e){}
-const S={psum:{},preg:{},pq:[],soc:'epl',view:{},stands:{},reg:{},snap:{},bt:0,alerts:false,ft:null,boards:{},nav:{},det:null,sum:null,f1ev:null,f1sess:null,stand:null,per:'all',updated:0,err:null,timer:null,busy:false};
+const S={pm:{},tsched:{},preg:{},pq:[],soc:'epl',view:{},stands:{},reg:{},snap:{},bt:0,alerts:false,ft:null,boards:{},nav:{},det:null,sum:null,f1ev:null,f1sess:null,stand:null,per:'all',updated:0,err:null,timer:null,busy:false};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=c=>/^[0-9a-f]{6}$/i.test(c||'')?'#'+c:'#777';
@@ -347,7 +347,7 @@ function renderTabs(){
 function render(){
   renderTabs();
   let h=S.err?`<div class="err" style="margin-bottom:12px">Couldn't reach the score feed (${esc(S.err)}). Retrying automatically.</div>`:'';
-  h+=S.tab==='all'?renderAll():renderLeague(curLg());
+  h+=S.tab==='all'?renderAll():S.tab==='favs'?renderFavs():renderLeague(curLg());
   $('main').innerHTML=h;
   if(S.det)renderDetail();
 }
@@ -378,10 +378,13 @@ async function loadStand(k){
 }
 async function refresh(){
   if(S.busy)return;S.busy=true;S.err=null;tickLabel();
-  const ks=S.tab==='all'?[...new Set([...ALLK,...Object.values(FAV).map(f=>f.k),...Object.values(FAVP).map(f=>f.k)])]:[curLg()];
+  const fk2=[...Object.values(FAV).map(f=>f.k),...Object.values(FAVP).map(f=>f.k)];
+  const ks=S.tab==='all'?[...new Set([...ALLK,...fk2])]:S.tab==='favs'?[...new Set(fk2)]:[curLg()];
+  if(S.tab==='favs'&&Object.values(FAVP).some(f=>f.k==='f1')&&!ks.includes('f1'))ks.push('f1');
   if(S.det&&!ks.includes(S.det.k))ks.push(S.det.k);
   const jobs=ks.map(loadBoard);
-  const cl=curLg();if(S.tab!=='all'&&S.view[cl]==='standings')jobs.push(loadStand(cl));
+  const cl=curLg();if(LG[cl]&&S.view[cl]==='standings')jobs.push(loadStand(cl));
+  if(S.tab==='favs')jobs.push(loadTeamScheds());
   if(ks.includes('f1')&&(!S.stand||Date.now()-S.stand._t>600000))jobs.push(get(STAND).then(d=>{d._t=Date.now();S.stand=d}).catch(()=>{}));
   if(S.det)jobs.push(loadDetail());
   await Promise.all(jobs);
@@ -904,6 +907,11 @@ async function loadPSums(){
   const want=new Map();for(const f of Object.values(FAVP)){if(f.k==='f1')continue;const e=pGame(f);if(!e)continue;const st=e.competitions[0].status?.type?.state;if(st==='pre')continue;
     const have=S.psum[e.id];if(st==='in'||!have||have._st!=='post')want.set(e.id,[f.k,st])}
   await Promise.all([...want].slice(0,8).map(async([id,[k,st]])=>{try{const s=await get(API+LG[k].path+'/summary?event='+id);s._st=st;S.psum[id]=s}catch(e){}}));
+  for(const f of Object.values(FAVP)){if(f.k==='f1')continue;const e=pGame(f);const s=e&&S.psum[e.id];if(!s)continue;
+    const m=pMetric(s,f.id,LG[f.k].kind),key=f.k+':'+f.id+':'+e.id,prev=S.pm[key];S.pm[key]=m;
+    if(!prev||!S.alerts)continue;
+    const gains=Object.keys(m).filter(x=>m[x]>(prev[x]||0)).map(x=>`+${m[x]-(prev[x]||0)} ${x} (now ${m[x]})`);
+    if(gains.length){const c=e.competitions[0],{h,a}=tm(c);notify(`${f.name} scores!`,gains.join(', ')+` · ${a.team?.abbreviation} ${a.score}–${h.score} ${h.team?.abbreviation}`,f.hs||f.teamLogo)}}
 }
 function statLine(s,pid){
   const out=[];for(const T of s?.boxscore?.players||[])for(const g of T.statistics||[]){const a=(g.athletes||[]).find(x=>String(x.athlete?.id)===String(pid));if(!a||!a.stats?.length)continue;
@@ -912,7 +920,7 @@ function statLine(s,pid){
   if(!out.length)for(const r of s?.rosters||[]){const x=(r.roster||[]).find(y=>String(y.athlete?.id)===String(pid));if(x){const st=(x.stats||[]).filter(z=>+z.value>0&&/goal|assist|shot|save|card/i.test(z.name||'')).map(z=>z.displayValue+' '+(z.abbreviation||z.name)).slice(0,4);out.push((x.starter?'Started':x.subbedIn?'Came on':'On the bench')+(st.length?' · '+st.join(', '):''))}}
   return out.join(' · ');
 }
-function favPHtml(){
+function favPHtml(bare){
   const ps=Object.entries(FAVP);if(!ps.length)return'';
   const cards=ps.map(([key,f])=>{
     if(f.k==='f1'){const en=S.stand?.children?.[0]?.standings?.entries||[];const i=en.findIndex(e=>String(e.athlete?.id)===String(f.id));const pts=i>=0?sv(en[i],'championshipPts'):'';
@@ -922,9 +930,36 @@ function favPHtml(){
     if(e&&st.state!=='pre'){line=statLine(S.psum[e.id],f.id)}
     const opp=c?(()=>{const{h,a}=tm(c);const mine=h.team?.id===String(f.teamId);const o=mine?a:h;return`${mine?'vs':'@'} ${o.team?.abbreviation||''} · ${st.state==='pre'?fT(e.date):`${a.team?.abbreviation} ${a.score}–${h.score} ${h.team?.abbreviation} · ${st.shortDetail||''}`}`})():'No game in the current window';
     return`<button class="pc ${st.state==='in'?'in':''}" ${e?`data-g="${esc(f.k)}:${esc(e.id)}"`:`data-qt="${esc(f.k)}-${esc(f.teamId||'')}"`}>${img(f.hs)}<div><b>${esc(f.name)}</b> <span class="pred">${esc(f.team||'')}</span><div class="sl">${esc(line||'')}</div><div class="pred">${esc(opp)}</div></div><span class="pstar" data-favp="${esc(key)}" title="Unfollow">★</span></button>`}).join('');
-  return`<div class="sec"><h3>Your players & drivers</h3></div><div class="grid">${cards}</div>`;
+  return bare?cards:`<div class="sec"><h3>Your players & drivers</h3></div><div class="grid">${cards}</div>`;
 }
 // ---------- events ----------
+function pMetric(s,pid,kind){
+  const m={};const add=(k,v)=>{v=parseFloat(v);if(isFinite(v))m[k]=(m[k]||0)+v};
+  for(const T of s?.boxscore?.players||[])for(const g of T.statistics||[]){const a=(g.athletes||[]).find(x=>String(x.athlete?.id)===String(pid));if(!a)continue;const L=g.labels||[];
+    L.forEach((l,i)=>{const v=a.stats?.[i];if(kind==='bk'&&l==='PTS')add('PTS',v);if(kind==='hk'&&l==='G')add('goal',v);if(kind==='fb'&&l==='TD')add('TD',v);if(kind==='bb'&&g.name==='batting'&&(l==='HR'||l==='RBI'||l==='R'))add(l,v)})}
+  if(kind==='sc')for(const r of s?.rosters||[]){const x=(r.roster||[]).find(y=>String(y.athlete?.id)===String(pid));for(const z of x?.stats||[])if(z.name==='totalGoals')add('goal',z.value)}
+  return m;
+}
+async function loadTeamScheds(){
+  await Promise.all(Object.entries(FAV).map(async([key,f])=>{const c=S.tsched[key];if(c&&Date.now()-c._t<300000)return;
+    try{const d=await get(API+LG[f.k].path+'/teams/'+f.id+'/schedule');d._t=Date.now();S.tsched[key]=d}catch(e){}}));
+}
+function renderFavs(){
+  const ts=Object.entries(FAV),ps=Object.keys(FAVP);
+  if(!ts.length&&!ps.length)return`<div class="bar"><h2>Favorites</h2></div><div class="empty">Nothing followed yet. Tap ☆ Follow on any game page, a standings row, a box score, F1 results, or search for a team or player at the top. Everything you follow collects here.</div>`;
+  let h=`<div class="bar"><h2>Favorites</h2><div class="nav"><button class="btn" id="al2">${S.alerts?'Alerts on':'Turn on alerts'}</button></div></div><p class="note">Alerts pop up while this page is open: team scores, kick-offs and finals, and every time a player you follow scores.</p>`;
+  const g=favGames();
+  if(g.length)h+=`<div class="sec"><h3>Your teams' games</h3></div><div class="grid">${g.map(([k,e])=>card(k,e)).join('')}</div>`;
+  if(ps.length)h+=`<div class="sec"><h3>Players & drivers</h3></div><div class="grid">${favPHtml(true)}</div>`;
+  if(ts.length){
+    const tc=([key,f])=>{const d=S.tsched[key];const evs=(d?.events||[]).slice().sort((x,y)=>new Date(x.date)-new Date(y.date));
+      const nx=evs.find(e=>e.competitions?.[0]?.status?.type?.state!=='post'),ls=evs.filter(e=>e.competitions?.[0]?.status?.type?.state==='post').at(-1);
+      const desc=e=>{if(!e)return'';const c=e.competitions[0],me=c.competitors.find(x=>x.team?.id===String(f.id))||c.competitors[0],op=c.competitors.find(x=>x!==me)||{};const sc=x=>x?.score?.displayValue??x?.score??'';const st=c.status?.type||{};
+        return st.state==='post'?`${me.winner?'W':op.winner?'L':'T'} ${sc(me)}–${sc(op)} ${me.homeAway==='home'?'vs':'@'} ${op.team?.abbreviation||op.team?.shortDisplayName||''}`:`${me.homeAway==='home'?'vs':'@'} ${op.team?.abbreviation||op.team?.shortDisplayName||''} · ${st.state==='in'?'LIVE '+(st.shortDetail||''):fT(e.date)}`};
+      return`<button class="pc" data-qt="${esc(f.k)}-${esc(f.id)}">${img(f.logo)}<div><b>${esc(f.name)}</b> <span class="pred">${esc(LG[f.k]?.name||'')}${d?.team?.recordSummary?' · '+esc(d.team.recordSummary):''}</span><div class="sl">${nx?'Next: '+esc(desc(nx)):'No upcoming games listed'}</div><div class="pred">${ls?'Last: '+esc(desc(ls)):''}</div></div><span class="pstar" data-fav="${esc(key)}" title="Unfollow">★</span></button>`};
+    h+=`<div class="sec"><h3>Teams</h3></div><div class="grid">${ts.map(tc).join('')}</div>`}
+  return h;
+}
 function setTab(k){S.tab=TABS.some(t=>t[0]===k)?k:'all';try{localStorage.setItem('sd-tab',S.tab)}catch(e){}render();refresh()}
 function route(){
   const h=location.hash.slice(1);
@@ -951,7 +986,7 @@ function shiftNav(k,d){
   S.boards[k]=null;render();refresh();
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-g],[data-nav],[data-f1],[data-f1d],[data-per],[data-sess],[data-favp],[data-fav],[data-next],[data-qt],[data-qf1],[data-soc],[data-view],[data-bt],#cx,#rf,#al');
+  const t=e.target.closest('[data-tab],[data-g],[data-nav],[data-f1],[data-f1d],[data-per],[data-sess],[data-favp],[data-fav],[data-next],[data-qt],[data-qf1],[data-soc],[data-view],[data-bt],#cx,#rf,#al,#al2');
   if(!t){if(e.target===$('ov'))shut();return}
   if(t.id==='cx'){shut();return}
   if(t.id==='rf'){refresh();return}
@@ -970,7 +1005,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.soc){S.soc=t.dataset.soc;try{localStorage.setItem('sd-soc',S.soc)}catch(e){}render();refresh();return}
   if(t.dataset.view){const[k,v]=t.dataset.view.split(':');S.view[k]=v;render();if(v==='standings')loadStand(k).then(render);return}
   if(t.dataset.bt){S.bt=+t.dataset.bt;renderDetail();return}
-  if(t.id==='al'){enableAlerts();return}
+  if(t.id==='al'||t.id==='al2'){enableAlerts().then(render);return}
 });
 function shut(){if(/^#[gt]-/.test(location.hash))location.hash=S.tab;else closeDetail()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.det)shut()});
