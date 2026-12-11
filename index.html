@@ -1504,7 +1504,7 @@ document.addEventListener('input',e=>{if(e.target.id==='f1t'){const T=+e.target.
 document.addEventListener('change',e=>{if(e.target.dataset?.date&&e.target.value){const[y,m,d]=e.target.value.split('-').map(Number);goDate(e.target.dataset.date,new Date(y,m-1,d));return}if(e.target.id==='f1t'&&S.ft){S.ft.T=+e.target.value;S.ft.follow=false;f1Snap().then(renderDetail)}});
 const h0=location.hash.slice(1);if(TABS.some(t=>t[0]===h0))S.tab=h0;readSync();readPicks();
 render();refresh().then(route);
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.bip=e;$('inst').hidden=false});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fanin')fanAction('go');if(e.key==='Enter'&&e.target.id==='pname')pickAction('name')});
 }
