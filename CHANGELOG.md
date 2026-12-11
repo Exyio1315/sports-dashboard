@@ -4,6 +4,10 @@ All updates to the live sports dashboard. Newest first.
 
 ## 2026-12-11
 
+### Changed
+- In search, tapping a player or driver now opens their profile. Use the ☆ Follow on the right to follow them without leaving search.
+- Player cards on the Favorites tab open the player's profile, which links to their current game.
+
 ### Improved
 - **Phone layout**: the tabs no longer squash together and the open tab scrolls into view. The header is shorter and no longer sticks to the top, so more scores fit on screen. Search, date controls and the Scores/Standings switch use the full width. Game pages open full screen, with team names, logos and scores stacked so they fit, and tighter spacing in every panel. Alert pop-ups span the bottom of the screen.
 - **Feature list**: README.md now lists every feature, and it is updated with each change.
@@ -12,6 +16,8 @@ All updates to the live sports dashboard. Newest first.
 - First-time visitors saw "Couldn't reach the score feed (reading 'kind')". The default tab was missing on a fresh browser. It now loads straight to All sports.
 
 ### Added
+- **Player and driver profiles**: tap any player or driver name (search, box scores, leaders, lineups, F1 results, driver standings, Favorites) to open their profile. It has their bio, season highlights, the current game, the latest update, season and career stats, recent games and recent news.
+- **News on team pages**: each team page now ends with the latest ESPN stories and videos, with stories about that team first. News links open on ESPN in a new tab.
 - **★ Favorites tab**: everything you follow in one place. It shows your teams' current games, players and drivers with live stats, and a card for each team with its record, next game and last result.
 - **Player scoring alerts**: with Alerts on, you get a pop-up and a sound when a followed player scores:
   - NBA and college basketball: points

@@ -938,14 +938,16 @@ function teamPage(){
     return`<button class="sched" data-g="${esc(k)}:${esc(e.id)}">${res}${img(logo(op.team))}<span>${me.homeAway==='home'?'vs':'@'} ${esc(op.team?.displayName||op.team?.shortDisplayName||'')}<br><span class="pred">${esc(st.state==='pre'?fT(e.date):st.shortDetail||'')}</span></span><span class="num" style="font-size:20px">${st.state==='pre'?'':esc(scv(me))+'–'+esc(scv(op))}</span></button>`};
   const up=evs.filter(e=>e.competitions?.[0]?.status?.type?.state!=='post'),past=evs.filter(e=>e.competitions?.[0]?.status?.type?.state==='post').reverse();
   return`<div class="dh" style="grid-template-columns:auto 1fr"><div class="t">${img(t.logo||logo(t))}</div><div><div class="tn" style="font-size:32px">${esc(t.displayName)}</div><div style="color:var(--dim)">${esc(LG[k].name)}${t.recordSummary?' · '+esc(t.recordSummary):''}${t.standingSummary?' · '+esc(t.standingSummary):''}</div>${favBtn(k,{...t,id:String(d.id),logos:t.logo?[{href:t.logo}]:t.logos})}</div></div>
-  <div class="db"><div class="two"><div class="box"><h4>Upcoming</h4>${up.length?up.map(row).join(''):'<p class="note">No upcoming games listed yet.</p>'}</div><div class="box"><h4>Results</h4>${past.length?past.map(row).join(''):'<p class="note">No results yet this season.</p>'}</div></div>${newsBox(S.tnews?.key===k+d.id?S.tnews.list:null)}</div>`;
+  <div class="db"><div class="two"><div class="box"><h4>Upcoming</h4>${up.length?up.map(row).join(''):'<p class="note">No upcoming games listed yet.</p>'}</div><div class="box"><h4>Results</h4>${past.length?past.map(row).join(''):'<p class="note">No results yet this season.</p>'}</div></div>${newsBox(S.tnews?.key===k+d.id?S.tnews.list:null,[t.displayName,t.shortDisplayName,t.name,t.location,t.nickname])}</div>`;
 }
 // ---------- news & player profiles ----------
 function pN(k,id,txt){return id?`<a class="pl" href="#p-${esc(k)}-${esc(id)}">${esc(txt)}</a>`:esc(txt)}
 function ago(t){const m=Math.round((Date.now()-new Date(t))/60000);if(!isFinite(m))return'';if(m<60)return Math.max(1,m)+' min ago';const h=Math.round(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');const d=Math.round(h/24);return d<8?d+(d===1?' day ago':' days ago'):new Date(t).toLocaleDateString([],{month:'short',day:'numeric'})}
-function newsBox(list){
+function newsBox(list,words){
   if(!list)return'<div class="box"><h4>Latest news</h4><p class="note">News isn\'t available right now.</p></div>';
-  const seen=new Set();const items=list.filter(n=>n.headline&&n.links?.web?.href&&!seen.has(n.headline)&&seen.add(n.headline)).slice(0,8);
+  const seen=new Set();const items=list.filter(n=>n.headline&&n.links?.web?.href&&!seen.has(n.headline)&&seen.add(n.headline));
+  if(words){const ws=words.filter(w=>w&&w.length>2).map(w=>w.toLowerCase());const hit=n=>ws.some(w=>(n.headline+' '+(n.description||'')).toLowerCase().includes(w));items.sort((x,y)=>hit(y)-hit(x))}
+  items.splice(8);
   if(!items.length)return'<div class="box"><h4>Latest news</h4><p class="note">No recent news.</p></div>';
   return`<div class="box news"><h4>Latest news</h4>${items.map(n=>{const im=n.images?.[0]?.url;const vid=n.type==='Media'||/\/video\//.test(n.links.web.href);const ds=n.description&&n.description!==n.headline?n.description:'';
     return`<a href="${esc(n.links.web.href)}" target="_blank" rel="noopener">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:'<span class="ni"></span>'}<div><b>${esc(n.headline)}</b>${ds?`<p>${esc(ds.length>140?ds.slice(0,137)+'…':ds)}</p>`:''}<div class="m">${vid?'<span class="vid">▶ Video</span> · ':''}${esc(ago(n.published||n.lastModified))} · ESPN</div></div></a>`}).join('')}</div>`;

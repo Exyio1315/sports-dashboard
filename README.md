@@ -37,12 +37,13 @@ Tap any game for its own page:
 - Season calendar, and results for every session (practice, qualifying, sprint, race) with a podium.
 - **Live timing** from OpenF1: track map with every car, gaps, intervals, laps and tyres. Finished sessions can be replayed with a slider.
 
-### Search and team pages
+### Search, team pages and player profiles
 - One search box for teams, players, F1 drivers and games on the board.
-- Team pages with record, standing, upcoming games and results.
+- **Team pages**: record, standing, upcoming games, results and the latest news (stories about that team listed first).
+- **Player and driver profiles**: tap a name in search, box scores, game leaders, lineups, F1 results, driver standings or your Favorites. Each profile shows photo, team, position and bio, season stat highlights with league rank, the current game, the latest injury and performance update, season and career stats, recent game log, and the latest news and videos. Driver profiles show championship position and points.
 
 ### Favorites and alerts
-- Follow teams (★ on a game page or team page) and players or drivers (☆ in box scores, leaders, lineups, F1 results, standings or search).
+- Follow teams (★ on a game page or team page) and players or drivers (☆ in box scores, leaders, lineups, F1 results, standings, search or their profile).
 - **★ Favorites tab**: your teams' current games, next and last results, and live stat lines for your players and drivers.
 - **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs). Alerts work while the page is open.
 
