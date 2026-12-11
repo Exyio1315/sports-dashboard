@@ -4,18 +4,15 @@ All updates to the live sports dashboard. Newest first.
 
 ## 2026-12-11
 
-### Changed
-- In search, tapping a player or driver now opens their profile. Use the ☆ Follow on the right to follow them without leaving search.
-- Player cards on the Favorites tab open the player's profile, which links to their current game.
-
-### Improved
-- **Phone layout**: the tabs no longer squash together and the open tab scrolls into view. The header is shorter and no longer sticks to the top, so more scores fit on screen. Search, date controls and the Scores/Standings switch use the full width. Game pages open full screen, with team names, logos and scores stacked so they fit, and tighter spacing in every panel. Alert pop-ups span the bottom of the screen.
-- **Feature list**: README.md now lists every feature, and it is updated with each change.
-
-### Fixed
-- First-time visitors saw "Couldn't reach the score feed (reading 'kind')". The default tab was missing on a fresh browser. It now loads straight to All sports.
-
 ### Added
+- **More sports tab**: tennis (ATP and WTA matches with set scores), golf (PGA Tour leaderboard), UFC (full fight cards with records and results) and NASCAR (results and schedule).
+- **Light and dark mode** toggle, and a **compact view** that fits more games on screen.
+- **Where to watch** on game pages: every TV channel and stream, with local-market channels marked. Cards now list up to two channels.
+- **Highlights** on game pages: ESPN video clips that play in the page.
+- **Form and head-to-head** on game pages: each team's last five results and the season series.
+- **Player trends** on profiles: last five games against the season average, a hot/cold tag and a mini chart.
+- **Calendar export**: download your favorite teams' upcoming games (or one team's) as an .ics file for your calendar.
+- **Sync favorites** between devices with a share link. No account or server needed.
 - **Player and driver profiles**: tap any player or driver name (search, box scores, leaders, lineups, F1 results, driver standings, Favorites) to open their profile. It has their bio, season highlights, the current game, the latest update, season and career stats, recent games and recent news.
 - **News on team pages**: each team page now ends with the latest ESPN stories and videos, with stories about that team first. News links open on ESPN in a new tab.
 - **★ Favorites tab**: everything you follow in one place. It shows your teams' current games, players and drivers with live stats, and a card for each team with its record, next game and last result.
@@ -28,6 +25,20 @@ All updates to the live sports dashboard. Newest first.
 - **Search**: one box for teams, players, F1 drivers and games on the board. Picking a team opens a team page with its record, standing, upcoming games and results.
 - **Date picker and "Next games »"** for every league. The button jumps to the next day with games, the next week for football, or the next week of matches for soccer, and it works across offseasons.
 
+### Changed
+- The Refresh button is now ↻, to make room for the new buttons on phones.
+- In search, tapping a player or driver now opens their profile. Use the ☆ Follow on the right to follow them without leaving search.
+- Player cards on the Favorites tab open the player's profile, which links to their current game.
+- Team colours that clash or are too dark now switch to the team's alternate colour.
+- Cleaner hockey rink drawing. Better football drive start and last-play detection.
+
+### Improved
+- **Phone layout**: the tabs no longer squash together and the open tab scrolls into view. The header is shorter and no longer sticks to the top, so more scores fit on screen. Search, date controls and the Scores/Standings switch use the full width. Game pages open full screen, with team names, logos and scores stacked so they fit, and tighter spacing in every panel. Alert pop-ups span the bottom of the screen.
+- **Feature list**: README.md now lists every feature, and it is updated with each change.
+
+### Fixed
+- First-time visitors saw "Couldn't reach the score feed (reading 'kind')". The default tab was missing on a fresh browser. It now loads straight to All sports.
+
 ### Added: big update
 - More leagues: NBA, men's college basketball, Premier League, Champions League, La Liga and MLS.
 - Basketball half-court shot charts. Soccer pitch showing where goals came from, a match timeline and lineups.
@@ -35,10 +46,6 @@ All updates to the live sports dashboard. Newest first.
 - Game leaders and full player box scores on every game page.
 - F1 live timing from OpenF1: track map with car positions, gaps, intervals, lap times, tyres, and a replay slider for past sessions.
 - Follow teams. They're pinned to the top, with pop-up and sound alerts for kick-off, scores and finals.
-
-### Changed
-- Team colours that clash or are too dark now switch to the team's alternate colour.
-- Cleaner hockey rink drawing. Better football drive start and last-play detection.
 
 ## Initial release
 - Live scores, schedules and results for the NFL, college football, NHL, MLB and F1, refreshing every 15 seconds while games are live.

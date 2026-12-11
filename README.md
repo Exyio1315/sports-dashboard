@@ -1,6 +1,6 @@
 # Live sports dashboard
 
-Live scores, schedules, predictions and game graphics for the NFL, college football, NBA, college basketball, NHL, MLB, soccer (Premier League, Champions League, La Liga, MLS) and Formula 1.
+Live scores, schedules, predictions and game graphics for the NFL, college football, NBA, college basketball, NHL, MLB, soccer (Premier League, Champions League, La Liga, MLS), Formula 1, tennis (ATP and WTA), golf (PGA Tour), UFC and NASCAR.
 
 **Open it:** https://exyio1315.github.io/sports-dashboard/
 
@@ -13,9 +13,10 @@ Live scores, schedules, predictions and game graphics for the NFL, college footb
 This list is kept up to date with every change.
 
 ### Scores and schedules
-- Tabs for All sports, ★ Favorites, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer and Formula 1. Each tab shows how many games are live.
+- Tabs for All sports, ★ Favorites, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1 and More sports. Each tab shows how many games are live.
 - Scores update on their own: every 15 seconds while a game is live, every minute otherwise.
-- Game cards show the score, clock, TV channel, records, the betting line and a win-probability bar.
+- Game cards show the score, clock, TV channels, records, the betting line and a win-probability bar.
+- **Light and dark mode** (☀/☾ button) and a **compact view** (▤ button) that fits more games on screen. Both are remembered.
 - Date picker with Prev, Today and Next, plus **Next games »**, which jumps to the next day (or football week, or soccer match week) with games, even across an offseason.
 - Soccer league chips for the Premier League, Champions League, La Liga and MLS.
 
@@ -28,6 +29,15 @@ Tap any game for its own page:
 - **Soccer**: pitch graphic with goals, cards and lineups.
 - Line score by period, team stats side by side, game leaders and full box scores.
 - Win-probability chart over the game, ESPN predictions and odds-implied percentages.
+- **Where to watch**: TV channels and streaming services, including which are local to one team's market.
+- **Highlights**: ESPN video clips that play right on the game page.
+- **Form and head-to-head**: each team's last five results (W/L) and the season series between the two teams.
+
+### More sports
+- **Tennis**: ATP and WTA tournaments with every match, set scores, rankings and live status.
+- **Golf**: PGA Tour leaderboard with position, score to par and each round, plus upcoming tournaments.
+- **UFC**: the full fight card with weight classes, records and results, main event first, plus upcoming events.
+- **NASCAR**: Cup Series race results or running order, plus the upcoming schedule.
 
 ### Standings and playoff picture
 - Standings for every league, grouped by conference and division, with playoff seeds marked.
@@ -40,11 +50,14 @@ Tap any game for its own page:
 ### Search, team pages and player profiles
 - One search box for teams, players, F1 drivers and games on the board.
 - **Team pages**: record, standing, upcoming games, results and the latest news (stories about that team listed first).
-- **Player and driver profiles**: tap a name in search, box scores, game leaders, lineups, F1 results, driver standings or your Favorites. Each profile shows photo, team, position and bio, season stat highlights with league rank, the current game, the latest injury and performance update, season and career stats, recent game log, and the latest news and videos. Driver profiles show championship position and points.
+- **Player and driver profiles**: tap a name in search, box scores, game leaders, lineups, F1 results, driver standings or your Favorites. Each profile shows photo, team, position and bio, season stat highlights with league rank, the current game, the latest injury and performance update, season and career stats, recent game log, and the latest news and videos.
+- **Player trends**: average over the last five games next to the season average for each stat, a 🔥 Hot / ❄ Cold / Steady tag, and a mini chart of their main stat game by game. Driver profiles show championship position and points.
 
 ### Favorites and alerts
 - Follow teams (★ on a game page or team page) and players or drivers (☆ in box scores, leaders, lineups, F1 results, standings, search or their profile).
 - **★ Favorites tab**: your teams' current games, next and last results, and live stat lines for your players and drivers.
+- **Calendar export**: "📅 Add to calendar" on the Favorites tab or any team page downloads an .ics file with upcoming games (time, venue and TV), which your phone or computer calendar can import.
+- **Sync between devices**: "Sync to another device" on the Favorites tab makes a link. Open it on your phone or PC and choose Add to mine or Replace mine. Nothing is stored on a server; your favorites travel inside the link.
 - **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs). Alerts work while the page is open.
 
 ### Works on phones
