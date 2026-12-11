@@ -1,0 +1,40 @@
+# Changelog
+
+All updates to the live sports dashboard. Newest first.
+
+## 2026-12-11
+
+### Fixed
+- First-time visitors saw "Couldn't reach the score feed (reading 'kind')". The default tab was missing on a fresh browser. It now loads straight to All sports.
+
+### Added
+- **★ Favorites tab**: everything you follow in one place. It shows your teams' current games, players and drivers with live stats, and a card for each team with its record, next game and last result.
+- **Player scoring alerts**: with Alerts on, you get a pop-up and a sound when a followed player scores:
+  - NBA and college basketball: points
+  - NHL and soccer: goals
+  - Football: touchdowns
+  - MLB: runs, home runs and RBIs
+- **Follow players and F1 drivers**: tap ☆ in box scores, game leaders, soccer lineups, F1 results or driver standings, or follow them from search. A "Your players & drivers" section shows live stat lines, and followed players are highlighted in box scores and F1 timing.
+- **Search**: one box for teams, players, F1 drivers and games on the board. Picking a team opens a team page with its record, standing, upcoming games and results.
+- **Date picker and "Next games »"** for every league. The button jumps to the next day with games, the next week for football, or the next week of matches for soccer, and it works across offseasons.
+
+### Added: big update
+- More leagues: NBA, men's college basketball, Premier League, Champions League, La Liga and MLS.
+- Basketball half-court shot charts. Soccer pitch showing where goals came from, a match timeline and lineups.
+- Standings and playoff pictures for the NFL, NHL, MLB, NBA and soccer, with the playoff cutoff line, clinch badges and follow stars.
+- Game leaders and full player box scores on every game page.
+- F1 live timing from OpenF1: track map with car positions, gaps, intervals, lap times, tyres, and a replay slider for past sessions.
+- Follow teams. They're pinned to the top, with pop-up and sound alerts for kick-off, scores and finals.
+
+### Changed
+- Team colours that clash or are too dark now switch to the team's alternate colour.
+- Cleaner hockey rink drawing. Better football drive start and last-play detection.
+
+## Initial release
+- Live scores, schedules and results for the NFL, college football, NHL, MLB and F1, refreshing every 15 seconds while games are live.
+- Win probability and odds-based predictions.
+- Game pages with graphics:
+  - Football: field position, first-down line and drive
+  - Baseball: diamond with base runners and the ball/strike/out count
+  - Hockey: rink shot map
+  - F1: podium, every session's results and the championship standings
