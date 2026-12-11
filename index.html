@@ -826,14 +826,13 @@ async function nextGames(k){
   let ref;
   if(kind==='sc'){const d=S.nav[k]?.dates?pYmd(S.nav[k].dates):new Date();d.setDate(d.getDate()+6);ref=d}
   else{const evs=(b?.events||[]).map(e=>new Date(e.date)).sort((x,y)=>y-x);ref=evs[0]||(S.nav[k]?.dates?pYmd(S.nav[k].dates):b?.day?.date?new Date(b.day.date+'T12:00'):new Date());if(evs[0]&&LG[k].week)ref=evs[0];}
-  const now=new Date();if(ymd(ref)<ymd(now)&&!(b?.events||[]).some(e=>e.status?.type?.state!=='post'))ref=new Date(now.getTime()-864e5);
   const cal=(b?.leagues?.[0]?.calendar||[]).flatMap(c=>typeof c==='string'?[c]:c.entries?c.entries.map(x=>x.startDate):[c.startDate]).filter(Boolean).map(x=>new Date(x));
   let nx=LG[k].week?cal.filter(d=>ymd(d)>ymd(ref)).sort((x,y)=>x-y)[0]:null;
   if(LG[k].week&&nx){const ent=(b.leagues[0].calendar||[]).flatMap(c=>(c.entries||[]).map(x=>({...x,st:c.value})));const w=ent.find(x=>new Date(x.startDate).getTime()===nx.getTime());if(w){S.nav[k]={week:+w.value,st:+w.st};S.boards[k]=null;render();refresh();return}}
-  if(!nx){for(let i=1;i<=63&&!nx;i+=7){const days=Array.from({length:7},(_,j)=>{const d=new Date(ref);d.setDate(d.getDate()+i+j);return d});
+  if(!nx){for(let i=1;i<=126&&!nx;i+=7){const days=Array.from({length:7},(_,j)=>{const d=new Date(ref);d.setDate(d.getDate()+i+j);return d});
     const rs=await Promise.allSettled(days.map(d=>get(API+LG[k].path+'/scoreboard?dates='+ymd(d)+(LG[k].q?'&'+LG[k].q:''))));
     const hit=rs.findIndex(r=>r.status==='fulfilled'&&r.value.events?.length);if(hit>=0)nx=days[hit]}}
-  if(nx)goDate(k,nx);else{if(btn){btn.disabled=false;btn.textContent='Next games »'}notify('No games found','Nothing scheduled in the next two months.','')}
+  if(nx)goDate(k,nx);else{if(btn){btn.disabled=false;btn.textContent='Next games »'}notify('No games found','Nothing scheduled in the next four months.','')}
 }
 // ---------- search & team pages ----------
 async function buildIndex(){
