@@ -44,7 +44,7 @@ Tap any game for its own page:
 ### Favorites and alerts
 - Follow teams (★ on a game page or team page) and players or drivers (☆ in box scores, leaders, lineups, F1 results, standings or search).
 - **★ Favorites tab**: your teams' current games, next and last results, and live stat lines for your players and drivers.
-- **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs).
+- **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs). Alerts work while the page is open.
 
 ### Works on phones
 - Layout adjusts to phone screens: full-screen game pages, swipeable tabs, a stacked header and full-width controls.
