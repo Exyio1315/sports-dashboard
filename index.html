@@ -29,7 +29,8 @@ h1{margin:0;font-size:30px;line-height:1.05;font-weight:700}
 main{max-width:1320px;margin:auto;padding:16px 16px 60px}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
 .bar h2{margin:0;font-size:28px;font-weight:700;line-height:1.05}
-.nav{display:flex;gap:6px;margin-left:auto}
+.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav input[type=date]{font:inherit;font-size:16px;color:inherit;color-scheme:dark}
 .btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px}
 .btn:hover{border-color:#555}
 .btn:focus-visible,.card:focus-visible,.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -271,7 +272,7 @@ function renderLeague(k){
   let h=SOC.includes(k)?`<div class="chips" style="margin-top:4px">${SOC.map(x=>`<button class="chip" data-soc="${x}" aria-pressed="${x===k}">${esc(LG[x].name)}</button>`).join('')}</div>`:'';
   const seg=LG[k].stand?`<div class="seg"><button data-view="${k}:scores" aria-pressed="${v==='scores'}">Scores</button><button data-view="${k}:standings" aria-pressed="${v==='standings'}">Standings</button></div>`:'';
   if(v==='standings')return h+`<div class="bar"><h2>${esc(LG[k].name)} standings</h2>${seg}</div>`+standingsHtml(k);
-  h+=`<div class="bar"><h2>${esc(LG[k].name)} · ${esc(boardTitle(k,b))}</h2>${seg}<div class="nav"><button class="btn" data-nav="${k}:-1">‹ Prev</button><button class="btn" data-nav="${k}:0">Current</button><button class="btn" data-nav="${k}:1">Next ›</button></div></div>`;
+  h+=`<div class="bar"><h2>${esc(LG[k].name)} · ${esc(boardTitle(k,b))}</h2>${seg}<div class="nav"><button class="btn" data-nav="${k}:-1">‹ Prev</button><button class="btn" data-nav="${k}:0">Today</button><button class="btn" data-nav="${k}:1">Next ›</button><input type="date" class="btn" data-date="${k}" value="${shownDate(k)}" aria-label="Pick a date"><button class="btn" data-next="${k}" style="border-color:var(--acc)">Next games »</button></div></div>`;
   if(k==='mlb'&&b.day?.date&&new Date(b.day.date)>new Date(Date.now()+86400000*3))h+=`<p class="note">MLB is in the offseason. ESPN's next listed games are shown below.</p>`;
   h+=ev.length?`<div class="grid">${ev.map(e=>card(k,e)).join('')}</div>`:`<div class="empty">No games ${LG[k].kind==='sc'?'this week':'on this date'}. Use Prev or Next to look around.</div>`;
   return h;
@@ -797,6 +798,28 @@ function f1TimingHtml(){
   const slider=`<div style="margin:8px 0"><div class="plab" style="font-size:13px"><span>${ft.live?'<b style="color:var(--live)">● LIVE</b> ':''}Showing <b id="f1tl">${esc(T.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'}))}</b></span><span class="pred">Drag to replay the session</span></div><input type="range" id="f1t" min="${ft.min}" max="${ft.max}" step="1000" value="${ft.T}" aria-label="Session replay time"></div>`;
   return`<div class="box"><h4>${ft.live?'Live timing':'Timing replay'} · ${esc(ft.se?.session_name||'')}</h4>${ft.err?`<p class="note">${esc(ft.err)}</p>`:''}${slider}<div class="two"><div>${map||'<p class="note">No track position data for this session.</p>'}</div><div class="scroll"><table class="ft"><tr><th>P</th><th style="text-align:left">Driver</th><th>${ft.isRace?'Gap':'Gap'}</th><th>${ft.isRace?'Int':''}</th><th>Last</th><th>Best</th><th>Tyre</th><th>Lap</th></tr>${rows}</table></div></div><p class="pred">Timing from OpenF1. Live data can lag a few seconds and may be unavailable during some sessions.</p></div>`;
 }
+// ---------- date jumping ----------
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function shownDate(k){const b=S.boards[k],n=S.nav[k];
+  if(n?.dates){const d=pYmd(n.dates);if(LG[k].kind==='sc')d.setDate(d.getDate()-1);return iso(d)}
+  if(b?.day?.date)return b.day.date;
+  const ev=b?.events?.map(e=>new Date(e.date)).sort((x,y)=>x-y)[0];return iso(LG[k].kind==='sc'||!ev?new Date(new Date().setDate(new Date().getDate()-1)):ev)}
+function goDate(k,d){const x=new Date(d);if(LG[k].kind==='sc')x.setDate(x.getDate()+1);S.nav[k]={dates:ymd(x)};S.boards[k]=null;render();refresh()}
+async function nextGames(k){
+  const b=S.boards[k],kind=LG[k].kind;
+  const btn=document.querySelector(`[data-next="${k}"]`);if(btn){btn.disabled=true;btn.textContent='Searching…'}
+  let ref;
+  if(kind==='sc'){const d=S.nav[k]?.dates?pYmd(S.nav[k].dates):new Date();d.setDate(d.getDate()+6);ref=d}
+  else{const evs=(b?.events||[]).map(e=>new Date(e.date)).sort((x,y)=>y-x);ref=evs[0]||(S.nav[k]?.dates?pYmd(S.nav[k].dates):b?.day?.date?new Date(b.day.date+'T12:00'):new Date());if(evs[0]&&LG[k].week)ref=evs[0];}
+  const now=new Date();if(ymd(ref)<ymd(now)&&!(b?.events||[]).some(e=>e.status?.type?.state!=='post'))ref=new Date(now.getTime()-864e5);
+  const cal=(b?.leagues?.[0]?.calendar||[]).flatMap(c=>typeof c==='string'?[c]:c.entries?c.entries.map(x=>x.startDate):[c.startDate]).filter(Boolean).map(x=>new Date(x));
+  let nx=cal.filter(d=>ymd(d)>ymd(ref)).sort((x,y)=>x-y)[0];
+  if(LG[k].week&&nx){const ent=(b.leagues[0].calendar||[]).flatMap(c=>(c.entries||[]).map(x=>({...x,st:c.value})));const w=ent.find(x=>new Date(x.startDate).getTime()===nx.getTime());if(w){S.nav[k]={week:+w.value,st:+w.st};S.boards[k]=null;render();refresh();return}}
+  if(!nx){for(let i=1;i<=63&&!nx;i+=7){const days=Array.from({length:7},(_,j)=>{const d=new Date(ref);d.setDate(d.getDate()+i+j);return d});
+    const rs=await Promise.allSettled(days.map(d=>get(API+LG[k].path+'/scoreboard?dates='+ymd(d)+(LG[k].q?'&'+LG[k].q:''))));
+    const hit=rs.findIndex(r=>r.status==='fulfilled'&&r.value.events?.length);if(hit>=0)nx=days[hit]}}
+  if(nx)goDate(k,nx);else{if(btn){btn.disabled=false;btn.textContent='Next games »'}notify('No games found','Nothing scheduled in the next two months.','')}
+}
 // ---------- events ----------
 function setTab(k){S.tab=TABS.some(t=>t[0]===k)?k:'all';try{localStorage.setItem('sd-tab',S.tab)}catch(e){}render();refresh()}
 function route(){
@@ -822,7 +845,7 @@ function shiftNav(k,d){
   S.boards[k]=null;render();refresh();
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-g],[data-nav],[data-f1],[data-f1d],[data-per],[data-sess],[data-fav],[data-soc],[data-view],[data-bt],#cx,#rf,#al');
+  const t=e.target.closest('[data-tab],[data-g],[data-nav],[data-f1],[data-f1d],[data-per],[data-sess],[data-fav],[data-next],[data-soc],[data-view],[data-bt],#cx,#rf,#al');
   if(!t){if(e.target===$('ov'))shut();return}
   if(t.id==='cx'){shut();return}
   if(t.id==='rf'){refresh();return}
@@ -834,6 +857,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.per){S.per=t.dataset.per;renderDetail();return}
   if(t.dataset.sess){S.f1sess=t.dataset.sess;renderDetail();f1TimingLoad();return}
   if(t.dataset.fav){toggleFav(t.dataset.fav);return}
+  if(t.dataset.next){nextGames(t.dataset.next);return}
   if(t.dataset.soc){S.soc=t.dataset.soc;try{localStorage.setItem('sd-soc',S.soc)}catch(e){}render();refresh();return}
   if(t.dataset.view){const[k,v]=t.dataset.view.split(':');S.view[k]=v;render();if(v==='standings')loadStand(k).then(render);return}
   if(t.dataset.bt){S.bt=+t.dataset.bt;renderDetail();return}
@@ -846,7 +870,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 setInterval(tickLabel,1000);
 try{const t=localStorage.getItem('sd-tab');if(t)S.tab=t;const sc=localStorage.getItem('sd-soc');if(SOC.includes(sc))S.soc=sc;if(localStorage.getItem('sd-alerts')==='1'){S.alerts=true;$('al').textContent='Alerts on'}}catch(e){}
 document.addEventListener('input',e=>{if(e.target.id==='f1t'){const T=+e.target.value;$('f1tl').textContent=new Date(T).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})}});
-document.addEventListener('change',e=>{if(e.target.id==='f1t'&&S.ft){S.ft.T=+e.target.value;S.ft.follow=false;f1Snap().then(renderDetail)}});
+document.addEventListener('change',e=>{if(e.target.dataset?.date&&e.target.value){const[y,m,d]=e.target.value.split('-').map(Number);goDate(e.target.dataset.date,new Date(y,m-1,d));return}if(e.target.id==='f1t'&&S.ft){S.ft.T=+e.target.value;S.ft.follow=false;f1Snap().then(renderDetail)}});
 const h0=location.hash.slice(1);if(TABS.some(t=>t[0]===h0))S.tab=h0;
 render();refresh().then(route);
 }
