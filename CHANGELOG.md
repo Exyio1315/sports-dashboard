@@ -4,6 +4,10 @@ All updates to the live sports dashboard. Newest first.
 
 ## 2026-12-11
 
+### Improved
+- **Phone layout**: the tabs no longer squash together and the open tab scrolls into view. The header is shorter and no longer sticks to the top, so more scores fit on screen. Search, date controls and the Scores/Standings switch use the full width. Game pages open full screen, with team names, logos and scores stacked so they fit, and tighter spacing in every panel. Alert pop-ups span the bottom of the screen.
+- **Feature list**: README.md now lists every feature, and it is updated with each change.
+
 ### Fixed
 - First-time visitors saw "Couldn't reach the score feed (reading 'kind')". The default tab was missing on a fresh browser. It now loads straight to All sports.
 

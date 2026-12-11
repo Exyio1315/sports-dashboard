@@ -7,3 +7,45 @@ Live scores, schedules, predictions and game graphics for the NFL, college footb
 - Data comes from ESPN's public feeds, plus OpenF1 for F1 timing. No accounts or keys are needed.
 - Your followed teams, players and alerts are saved in your own browser.
 - See [CHANGELOG.md](CHANGELOG.md) for what changed in each update.
+
+## Features
+
+This list is kept up to date with every change.
+
+### Scores and schedules
+- Tabs for All sports, ★ Favorites, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer and Formula 1. Each tab shows how many games are live.
+- Scores update on their own: every 15 seconds while a game is live, every minute otherwise.
+- Game cards show the score, clock, TV channel, records, the betting line and a win-probability bar.
+- Date picker with Prev, Today and Next, plus **Next games »**, which jumps to the next day (or football week, or soccer match week) with games, even across an offseason.
+- Soccer league chips for the Premier League, Champions League, La Liga and MLS.
+
+### Game pages
+Tap any game for its own page:
+- **Football**: field graphic with ball position, current drive and last play.
+- **Baseball**: diamond with runners on base, count, outs and the last play.
+- **Hockey**: rink shot map.
+- **Basketball**: half-court shot chart.
+- **Soccer**: pitch graphic with goals, cards and lineups.
+- Line score by period, team stats side by side, game leaders and full box scores.
+- Win-probability chart over the game, ESPN predictions and odds-implied percentages.
+
+### Standings and playoff picture
+- Standings for every league, grouped by conference and division, with playoff seeds marked.
+- F1 driver and constructor championships.
+
+### Formula 1
+- Season calendar, and results for every session (practice, qualifying, sprint, race) with a podium.
+- **Live timing** from OpenF1: track map with every car, gaps, intervals, laps and tyres. Finished sessions can be replayed with a slider.
+
+### Search and team pages
+- One search box for teams, players, F1 drivers and games on the board.
+- Team pages with record, standing, upcoming games and results.
+
+### Favorites and alerts
+- Follow teams (★ on a game page or team page) and players or drivers (☆ in box scores, leaders, lineups, F1 results, standings or search).
+- **★ Favorites tab**: your teams' current games, next and last results, and live stat lines for your players and drivers.
+- **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs).
+
+### Works on phones
+- Layout adjusts to phone screens: full-screen game pages, swipeable tabs, a stacked header and full-width controls.
+- Add it to your home screen from your phone's browser to open it like an app.

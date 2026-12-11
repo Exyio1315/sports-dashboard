@@ -376,6 +376,7 @@ function renderF1(b){
 function renderTabs(){
   $('tabs').innerHTML=TABS.map(([k,n])=>{const lc=k==='all'?Object.keys(LG).reduce((s,x)=>s+liveCount(x),0):k==='soccer'?SOC.reduce((s,x)=>s+liveCount(x),0):LG[k]?liveCount(k):0;
     return`<button class="tab" data-tab="${k}" aria-current="${S.tab===k}">${n}${lc?`<span class="n">${lc} live</span>`:''}</button>`}).join('');
+  if(S.tabShown!==S.tab){S.tabShown=S.tab;const a=$('tabs').querySelector('[aria-current="true"]');if(a){const tb=$('tabs');const x=a.getBoundingClientRect().left-tb.getBoundingClientRect().left+tb.scrollLeft;tb.scrollLeft=Math.max(0,x-(tb.clientWidth-a.offsetWidth)/2)}}
 }
 function render(){
   renderTabs();
