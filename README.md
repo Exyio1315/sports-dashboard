@@ -13,7 +13,7 @@ Live scores, schedules, predictions and game graphics for the NFL, college footb
 This list is kept up to date with every change.
 
 ### Scores and schedules
-- Tabs for All sports, ★ Favorites, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1 and More sports. Each tab shows how many games are live.
+- Tabs for All sports, ★ Favorites, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1, More sports, Picks and Fantasy. Each tab shows how many games are live.
 - Scores update on their own: every 15 seconds while a game is live, every minute otherwise.
 - Game cards show the score, clock, TV channels, records, the betting line and a win-probability bar.
 - **Light and dark mode** (☀/☾ button) and a **compact view** (▤ button) that fits more games on screen. Both are remembered.
@@ -33,14 +33,27 @@ Tap any game for its own page:
 - **Highlights**: ESPN video clips that play right on the game page.
 - **Form and head-to-head**: each team's last five results (W/L) and the season series between the two teams.
 
+### Betting lines
+- **Lines** button on every league: each game's spread and total, open → now, with up/down movement and a mini chart.
+- Game pages have a **Line movement** box with the same data and a bigger chart. Changes between open and now are recorded while the page is open.
+
+### Picks with friends
+- **Picks tab**: pick winners for any league, then tap **Share my picks** and send the link. When friends open it, their picks join your leaderboard, and yours join theirs when they send theirs back.
+- The leaderboard tracks right, wrong, pending and win % for everyone as games finish. You can also pick from any game page.
+- No accounts: picks live in each person's browser and travel by link. Re-share after new picks.
+
+### Fantasy football
+- **Fantasy tab**: enter your Sleeper username (or a public ESPN league ID) to see your matchup with live points, starters and bench, plus every other matchup in your league.
+
 ### More sports
 - **Tennis**: ATP and WTA tournaments with every match, set scores, rankings and live status.
 - **Golf**: PGA Tour leaderboard with position, score to par and each round, plus upcoming tournaments.
 - **UFC**: the full fight card with weight classes, records and results, main event first, plus upcoming events.
 - **NASCAR**: Cup Series race results or running order, plus the upcoming schedule.
 
-### Standings and playoff picture
+### Standings and playoff brackets
 - Standings for every league, grouped by conference and division, with playoff seeds marked.
+- **Playoff brackets** (Bracket button) for the NFL, NBA, NHL and college football. College football shows the real College Football Playoff bracket. The NFL, NBA and NHL show a bracket projected from today's standings until the playoffs start, then the real matchups and series scores.
 - F1 driver and constructor championships.
 
 ### Formula 1
@@ -58,7 +71,11 @@ Tap any game for its own page:
 - **★ Favorites tab**: your teams' current games, next and last results, and live stat lines for your players and drivers.
 - **Calendar export**: "📅 Add to calendar" on the Favorites tab or any team page downloads an .ics file with upcoming games (time, venue and TV), which your phone or computer calendar can import.
 - **Sync between devices**: "Sync to another device" on the Favorites tab makes a link. Open it on your phone or PC and choose Add to mine or Replace mine. Nothing is stored on a server; your favorites travel inside the link.
-- **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs). Alerts work while the page is open.
+- **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs). Alerts work while the page is open (including the installed app while it's open).
+
+### Install as an app
+- On Android or desktop Chrome/Edge, tap **⤓ Install** in the header. On iPhone, open the site in Safari, tap Share, then **Add to Home Screen**.
+- It opens full screen with its own icon. It also works offline, showing the last scores it loaded.
 
 ### Works on phones
 - Layout adjusts to phone screens: full-screen game pages, swipeable tabs, a stacked header and full-width controls.

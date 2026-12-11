@@ -5,6 +5,11 @@ All updates to the live sports dashboard. Newest first.
 ## 2026-12-11
 
 ### Added
+- **Install as an app**: own icon, full screen, and works offline with the last scores loaded. An ⤓ Install button appears where the browser supports it; on iPhone use Share → Add to Home Screen.
+- **Playoff brackets** for the NFL, NBA, NHL (projected from standings until the playoffs) and the real College Football Playoff bracket.
+- **Betting lines tracker**: a Lines view per league and a Line movement box on game pages, with spread and total open → now and a movement chart.
+- **Picks with friends**: a Picks tab with share links and a leaderboard. You can also pick from game pages.
+- **Fantasy tab**: your Sleeper league (by username) or a public ESPN league, with live matchup points.
 - **More sports tab**: tennis (ATP and WTA matches with set scores), golf (PGA Tour leaderboard), UFC (full fight cards with records and results) and NASCAR (results and schedule).
 - **Light and dark mode** toggle, and a **compact view** that fits more games on screen.
 - **Where to watch** on game pages: every TV channel and stream, with local-market channels marked. Cards now list up to two channels.
