@@ -13,13 +13,22 @@ Live scores, schedules, predictions and game graphics for the NFL, college footb
 This list is kept up to date with every change.
 
 ### Scores and schedules
-- Tabs for All sports, ★ Favorites, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1, More sports, Picks and Fantasy. Each tab shows how many games are live.
+- Tabs for All sports, ★ Favorites, 📺 Watch guide, ⊞ Multi-view, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1, More sports, Picks and Fantasy. Each tab shows how many games are live.
 - Scores update on their own: every 15 seconds while a game is live, every minute otherwise.
-- Game cards show the score, clock, TV channels, records, the betting line and a win-probability bar.
+- Game cards show the score, clock, TV channels, records and a win-probability bar. Upcoming games also show the **betting line**: spread, over/under and moneyline, with ▲▼ when the line has moved since it opened.
 - **"Night Stadium" design**: dark scoreboard look with a lime accent, team-color strips on every game card and a red glow on live games.
 - **Light and dark mode** (☀/☾ button) and a **compact view** (▤ button) that fits more games on screen. Both are remembered.
 - Date picker with Prev, Today and Next, plus **Next games »**, which jumps to the next day (or football week, or soccer match week) with games, even across an offseason.
 - Soccer league chips for the Premier League, Champions League, La Liga and MLS.
+
+### Watch guide
+- **📺 Watch guide tab**: every game today across all leagues, ranked best first by a **watch score**. The score goes up for close games, close-and-late finishes, overtime, ranked or playoff matchups, two winning teams and your own teams, and each game shows why (for example "Close and late" or "Your team").
+- Each game lists where to watch (TV channel first, then streams). Filter by All, Live now or Later today.
+- The All sports tab starts with the top 3 games to watch right now.
+
+### Multi-view
+- **⊞ Multi-view tab**: pin 2 to 4 games and follow them side by side (stacked on phones). Each panel shows the live score, clock, TV channel, down and distance or base runners, a small win-probability line and the last three plays. Panels update every 15 seconds while games are live.
+- Add games with **+ Add games** on the tab, ⊞ on any game page, or ⊞ in the Watch guide. × removes a game, ↗ opens its full game page. Your picks are remembered.
 
 ### Game pages
 Tap any game for its own page:
@@ -29,9 +38,13 @@ Tap any game for its own page:
 - **Basketball**: half-court shot chart.
 - **Soccer**: pitch graphic with goals, cards and lineups.
 - Line score by period, team stats side by side, game leaders and full box scores.
-- Win-probability chart over the game, ESPN predictions and odds-implied percentages.
+- **Win-probability chart** near the top of every live or finished game, in both teams' colors with quarter (or period or inning) markers. Drag or tap anywhere on it to see the score, clock, play and odds at that moment. A **Biggest swings** list shows the three plays that moved the odds most; tap one to jump to it.
+- ESPN predictions and odds-implied percentages.
 - **Where to watch**: TV channels and streaming services, including which are local to one team's market.
 - **Highlights**: ESPN video clips that play right on the game page.
+- **Play-by-play** with three filters: **Key plays** (scores, turnovers and any play that swung the win probability by 8% or more; in basketball, lead changes, ties and clutch baskets), **Scoring** and **All plays**. Each play shows the clock, score and how much it moved the odds. In football, tap any drive in **All drives** to see its plays; scoring drives are marked.
+- **Add to calendar** on upcoming games: **+ Google Calendar** opens Google Calendar with the game filled in, and **+ Apple / Outlook** downloads it as a calendar file.
+- **⊞ Add to Multi-view** on every game.
 - **Form and head-to-head**: each team's last five results (W/L) and the season series between the two teams.
 
 ### Betting lines
@@ -70,7 +83,8 @@ Tap any game for its own page:
 ### Favorites and alerts
 - Follow teams (★ on a game page or team page) and players or drivers (☆ in box scores, leaders, lineups, F1 results, standings, search or their profile).
 - **★ Favorites tab**: your teams' current games, next and last results, and live stat lines for your players and drivers.
-- **Calendar export**: "📅 Add to calendar" on the Favorites tab or any team page downloads an .ics file with upcoming games (time, venue and TV), which your phone or computer calendar can import.
+- **📅 Your schedule** on the Favorites tab: your teams' games for the next 3 weeks, grouped by day with time, league and TV. Each game has **+ Google** (opens Google Calendar with it filled in) and **+ Apple** (downloads it for Apple Calendar or Outlook).
+- **Add all to calendar** on the Favorites tab, or "📅 Add games to calendar" on any team page, downloads every upcoming game as one .ics file (time, venue and TV). A short how-to explains adding it to Apple Calendar, Outlook or Google Calendar.
 - **Sync between devices**: "Sync to another device" on the Favorites tab makes a link. Open it on your phone or PC and choose Add to mine or Replace mine. Nothing is stored on a server; your favorites travel inside the link.
 - **Alerts** (turn on with the Alerts button): pop-up, sound and browser notification when a followed team's game starts, scores or ends, and when a followed player scores (points, goals, touchdowns, runs, home runs or RBIs). Alerts work while the page is open (including the installed app while it's open).
 

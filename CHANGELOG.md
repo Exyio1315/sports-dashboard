@@ -4,14 +4,23 @@ All updates to the live sports dashboard. Newest first.
 
 ## 2026-12-13
 
+### Added
+- **📺 Watch guide** tab: today's games in every league ranked by a watch score (close games, late drama, overtime, ranked and playoff matchups, your teams), with the reasons and where to watch. Filters for Live now and Later today. The All sports tab now opens with the top 3 games to watch.
+- **⊞ Multi-view** tab: pin up to 4 games side by side with live scores, situation, a win-probability line and the latest plays. Add games from the tab, any game page or the Watch guide.
+- **Play-by-play** on game pages: Key plays, Scoring and All plays filters, with how much each play moved the win probability. Football drives open to show their plays, and scoring drives are marked.
+- **Calendar buttons**: + Google Calendar and + Apple / Outlook on upcoming game pages, and a **📅 Your schedule** list on the Favorites tab (next 3 weeks) with the same buttons on every game, plus Add all.
+- **Betting lines on game cards**: upcoming games show spread, over/under and moneyline chips, with ▲▼ when the line has moved since it opened.
+
 ### Fixed
 - **Smoother scrolling**, especially on game pages: removed the blur effects behind the header and game page and the fixed background repaint that made scrolling lag. The look stays the same.
 
 ### Changed
+- The **win-probability chart** is bigger, sits near the top of the game page, uses team colors with period markers, and can be dragged or tapped to see the play, clock and score at any moment. A **Biggest swings** list shows the three plays that moved the odds most.
+- Where-to-watch lists put the TV channel before streaming services.
 - **New look ("Night Stadium")**: a full visual redesign. Deep navy-black background with a faint stadium grid, an electric lime accent, a stadium-scoreboard display font for scores and headings, and a broadcast-style mono font for clocks and stats.
 - Game cards carry a **team-color strip** along the top (away color on the left, home on the right), lift on hover, and live games glow red.
 - Pill-shaped sport tabs, a frosted-glass header, a search box with an icon, and redesigned game pages, tables, toasts and buttons. Light mode and compact view were restyled to match.
-- All features and data are unchanged.
+- The redesign itself kept every feature and data source the same.
 
 ## 2026-12-11
 
