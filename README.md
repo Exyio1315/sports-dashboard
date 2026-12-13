@@ -13,7 +13,8 @@ Live scores, schedules, predictions and game graphics for the NFL, college footb
 This list is kept up to date with every change.
 
 ### Scores and schedules
-- Tabs for All sports, ★ Favorites, 📺 Watch guide, ⊞ Multi-view, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1, More sports, Picks and Fantasy. Each tab shows how many games are live.
+- **Navigation** has six main sections: **Scores**, **★ Favorites**, **▶ Watch** (the watch guide), **⊞ Multi-view**, **Picks** and **Fantasy**. Under Scores, a row of sport chips picks All, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1 or More sports, and each chip shows how many games are live. Scores remembers the last sport you opened.
+- On phones the six sections sit in a bar along the bottom of the screen, like an app, and the sport chips scroll sideways at the top. The browser Back button steps back through sections, sports and game pages.
 - Scores update on their own: every 15 seconds while a game is live, every minute otherwise.
 - Game cards show the score, clock, TV channels, records and a win-probability bar. Upcoming games also show the **betting line**: spread, over/under and moneyline, with ▲▼ when the line has moved since it opened.
 - **"Night Stadium" design**: dark scoreboard look with a lime accent, team-color strips on every game card and a red glow on live games.

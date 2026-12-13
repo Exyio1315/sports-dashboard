@@ -4,6 +4,11 @@ All updates to the live sports dashboard. Newest first.
 
 ## 2026-12-13
 
+### Changed: navigation
+- The single long row of 15 tabs is now **six main sections** (Scores, Favorites, Watch, Multi-view, Picks, Fantasy) with a **row of sport chips** under Scores. Live counts show on the Scores section and on each sport chip; Multi-view and Favorites show how many games or follows you have.
+- **Phones get a bottom navigation bar** with icons for the six sections, so every section is one tap away without scrolling the tab row.
+- Scores remembers the last sport you opened, and switching sections scrolls back to the top.
+
 ### Added
 - **📺 Watch guide** tab: today's games in every league ranked by a watch score (close games, late drama, overtime, ranked and playoff matchups, your teams), with the reasons and where to watch. Filters for Live now and Later today. The All sports tab now opens with the top 3 games to watch.
 - **⊞ Multi-view** tab: pin up to 4 games side by side with live scores, situation, a win-probability line and the latest plays. Add games from the tab, any game page or the Watch guide.
