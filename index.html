@@ -306,6 +306,33 @@ a.follow{color:inherit;text-decoration:none}a.follow:hover,.follow:hover{border-
 .cbtn{display:flex;gap:6px}.cbtn a,.cbtn button{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:5px 9px;font:600 12px var(--fm);color:inherit;text-decoration:none;min-height:34px;display:inline-flex;align-items:center;white-space:nowrap}.cbtn a:hover,.cbtn button:hover{border-color:var(--acc)}
 html.light .wsc i{background:#e1e4ea}
 @media(max-width:900px){.wrow{grid-template-columns:30px 1fr auto auto;grid-template-areas:"r m m m" "r t s p"}.wrk{grid-area:r;align-self:start;font-size:26px}.wmain{grid-area:m}.wtv{grid-area:t}.wsc{grid-area:s;min-width:72px}.wrow>.mvb{grid-area:p;min-height:38px;padding:4px 9px;font-size:12px}}
+/* navigation: sections + sports row */
+.tabs{padding:10px 18px 8px}
+.tab{display:inline-flex;align-items:center;gap:8px}
+.tab .ic{font-size:15px;line-height:1;opacity:.85}
+.tab .n.c{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
+.tab[aria-current=true] .n.c{background:var(--acc-ink);color:var(--acc);border-color:transparent}
+.lgs{max-width:1320px;margin:auto;padding:0 18px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.lgs::-webkit-scrollbar{display:none}.lgs[hidden]{display:none}
+.lg{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;min-height:36px;font:600 13px/1 Inter,sans-serif;color:var(--dim);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .15s,border-color .15s}
+.lg:hover{color:var(--ink);border-color:var(--line2)}
+.lg[aria-current=true]{color:var(--acc);border-color:var(--acc);background:rgba(200,255,46,.08)}
+.lg .n{font:600 10px/1 var(--fm);background:var(--live);color:#fff;border-radius:999px;padding:3px 6px}
+.lg:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html.light .lg[aria-current=true]{background:rgba(79,138,0,.08)}
+@media(max-width:600px){
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0;overflow:hidden;background:#0a0b10;border-top:1px solid var(--line2);box-shadow:0 -10px 30px rgba(0,0,0,.5);justify-content:space-around}
+html.light .tabs{background:#fff;box-shadow:0 -6px 20px rgba(20,30,60,.08)}
+.tabs .tab{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 0 4px;min-height:52px;border-radius:12px;font:600 10.5px/1 Inter,sans-serif;text-transform:none;letter-spacing:0;position:relative}
+.tabs .tab .ic{font-size:19px;opacity:1}
+.tabs .tab[aria-current=true]{background:none;box-shadow:none;color:var(--acc)}
+.tabs .tab[aria-current=true]:before{content:"";position:absolute;top:-6px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--acc);box-shadow:0 0 12px var(--glow)}
+.tabs .tab .n{position:absolute;top:2px;left:calc(50% + 6px);margin:0;padding:2px 5px;font-size:9.5px}
+.tabs .tab[aria-current=true] .n.c{background:var(--panel2);color:var(--ink)}
+.lgs{padding:10px 10px 10px;gap:6px}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+#toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
 /* light */
 html.light{--bg:#eef0f4;--panel:#fff;--panel2:#f5f6f9;--line:#dde0e7;--line2:#c4c9d4;--ink:#12141a;--dim:#5b6170;--acc:#4f8a00;--acc-ink:#fff;--glow:rgba(79,138,0,.2);--star:#d49a00;--live:#e0193f;color-scheme:light}
 html.light body:before{background:radial-gradient(1100px 520px at 8% -12%,rgba(120,200,0,.1),transparent 60%),radial-gradient(900px 520px at 100% -5%,rgba(70,110,255,.08),transparent 62%),linear-gradient(transparent 0,var(--bg) 75%),linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px) 0 0/48px 48px}
@@ -331,8 +358,6 @@ h1{font-size:24px;gap:9px}h1 .mk{height:18px;width:11px}
 .upd{order:1;margin-left:0;width:100%;justify-content:space-between;gap:6px}
 .upd .btn{padding:6px 10px;min-height:38px}
 .srch{order:2;flex-basis:100%;max-width:none}
-.tabs{padding:10px 10px 10px;gap:4px}
-.tab{font-size:16px;padding:6px 12px;min-height:38px}
 main{padding:14px 10px 50px}
 .bar h2{font-size:28px}
 .nav{margin-left:0;width:100%}
@@ -356,7 +381,7 @@ main{padding:14px 10px 50px}
 .kv{gap:8px 16px}
 .f1row{grid-template-columns:28px 24px 1fr auto;gap:8px}
 .ldr b{font-size:19px}
-#toasts{left:10px;right:10px;bottom:10px;max-width:none}
+#toasts{left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:none}
 .news a{grid-template-columns:88px 1fr;gap:10px}.news img,.news .ni{width:88px;height:50px}
 .ph img{width:72px;height:72px}.ph .tn{font-size:28px!important}
 .tiles{grid-template-columns:repeat(2,1fr)}
@@ -372,7 +397,8 @@ main{padding:14px 10px 50px}
 <body>
 <header>
   <div class="top"><h1><span class="mk" aria-hidden="true"></span><span>Live sports</span><small>dashboard</small></h1><div class="srch"><input id="q" type="search" placeholder="Search teams, drivers or games" autocomplete="off" aria-label="Search teams, drivers or games"><div id="qr" hidden></div></div><div class="upd"><span class="dot" id="dot"></span><span id="upd">Loading…</span><button class="btn" id="inst" hidden title="Install as an app">⤓<span class="hm"> Install</span></button><button class="btn" id="th" title="Switch light or dark mode" aria-label="Switch light or dark mode">☀</button><button class="btn" id="cp" aria-pressed="false" title="Compact view: fit more games on screen">▤<span class="hm"> Compact</span></button><button class="btn" id="al" title="Pop-up and sound alerts for your teams">Alerts off</button><button class="btn" id="rf" title="Refresh now" aria-label="Refresh now">↻<span class="hm"> Refresh</span></button></div></div>
-  <nav class="tabs" id="tabs"></nav>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <nav class="lgs" id="lgs" aria-label="Sports"></nav>
 </header>
 <main id="main"><div class="empty">Loading scores…</div></main>
 <div id="toasts" aria-live="polite"></div><div id="ov" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
@@ -397,6 +423,9 @@ const LG={
 for(const k of['nfl','nhl','mlb'])LG[k].stand=1;
 const SOC=['epl','ucl','laliga','mls'];
 const ALLK=['nfl','cfb','nba','cbb','nhl','mlb','epl','f1'];
+const SECT=[['scores','Scores','▦'],['favs','Favorites','★'],['watch','Watch','▶'],['mv','Multi-view','⊞'],['picks','Picks','✓'],['fantasy','Fantasy','◆']];
+const LGT=[['all','All'],['nfl','NFL'],['cfb','College Football'],['nba','NBA'],['cbb','College Basketball'],['nhl','NHL'],['mlb','MLB'],['soccer','Soccer'],['f1','Formula 1'],['more','More sports']];
+const secOf=t=>LGT.some(x=>x[0]===t)?'scores':t;
 const TABS=[['all','All sports'],['favs','★ Favorites'],['watch','📺 Watch guide'],['mv','⊞ Multi-view'],['nfl','NFL'],['cfb','College Football'],['nba','NBA'],['cbb','College Basketball'],['nhl','NHL'],['mlb','MLB'],['soccer','Soccer'],['f1','Formula 1'],['more','More sports'],['picks','Picks'],['fantasy','Fantasy']];
 const MORE={tennis:{name:'Tennis'},golf:{name:'Golf',path:'golf/pga'},ufc:{name:'UFC',path:'mma/ufc'},nascar:{name:'NASCAR',path:'racing/nascar-premier'}};
 const W='https://site.web.api.espn.com/apis/v2/sports/';
@@ -552,9 +581,13 @@ function renderF1(b){
 }
 // ---------- render ----------
 function renderTabs(){
-  $('tabs').innerHTML=TABS.map(([k,n])=>{const lc=k==='all'?Object.keys(LG).reduce((s,x)=>s+liveCount(x),0):k==='soccer'?SOC.reduce((s,x)=>s+liveCount(x),0):LG[k]?liveCount(k):0;
-    return`<button class="tab" data-tab="${k}" aria-current="${S.tab===k}">${n}${lc?`<span class="n">${lc} live</span>`:''}</button>`}).join('');
-  if(S.tabShown!==S.tab){S.tabShown=S.tab;const a=$('tabs').querySelector('[aria-current="true"]');if(a){const tb=$('tabs');const x=a.getBoundingClientRect().left-tb.getBoundingClientRect().left+tb.scrollLeft;tb.scrollLeft=Math.max(0,x-(tb.clientWidth-a.offsetWidth)/2)}}
+  const lcOf=k=>k==='all'?Object.keys(LG).reduce((s,x)=>s+liveCount(x),0):k==='soccer'?SOC.reduce((s,x)=>s+liveCount(x),0):LG[k]?liveCount(k):0;
+  const sec=secOf(S.tab);const tot=lcOf('all');
+  $('tabs').innerHTML=SECT.map(([k,n,ic])=>`<button class="tab" data-tab="${k==='scores'?S.lastLg||'all':k}" aria-current="${sec===k}"><span class="ic" aria-hidden="true">${ic}</span><span class="tl">${n}</span>${k==='scores'&&tot?`<span class="n">${tot}<span class="hm"> live</span></span>`:k==='mv'&&S.mv.length?`<span class="n c">${S.mv.length}</span>`:k==='favs'&&Object.keys(FAV).length+Object.keys(FAVP).length?`<span class="n c">${Object.keys(FAV).length+Object.keys(FAVP).length}</span>`:''}</button>`).join('');
+  const L=$('lgs');L.hidden=sec!=='scores';
+  if(sec==='scores'){L.innerHTML=LGT.map(([k,n])=>{const lc=lcOf(k);return`<button class="lg" data-tab="${k}" aria-current="${S.tab===k}">${n}${lc&&k!=='all'?`<span class="n">${lc}</span>`:''}</button>`}).join('');
+    if(S.tabShown!==S.tab){S.tabShown=S.tab;const a=L.querySelector('[aria-current="true"]');if(a){const x=a.getBoundingClientRect().left-L.getBoundingClientRect().left+L.scrollLeft;L.scrollLeft=Math.max(0,x-(L.clientWidth-a.offsetWidth)/2)}}}
+  else S.tabShown=null;
 }
 function render(){
   renderTabs();
@@ -1765,7 +1798,7 @@ function favSched(){
   return h+`<div class="box"><div class="calh"><span>Add one game with <b>+ Google</b> or <b>+ Apple</b>, or every game at once:</span><button class="btn" data-ics="favs" style="border-color:var(--acc)">📅 Add all to calendar</button></div><details class="how"><summary>How to add all games</summary><p><b>iPhone, iPad, Mac or Outlook:</b> tap Add all, then open the downloaded file and choose Add All.<br><b>Google Calendar:</b> tap Add all, then on a computer go to calendar.google.com › Settings › Import & export › Import and pick the file.</p></details>${rows}</div>`;
 }
 
-function setTab(k){S.tab=TABS.some(t=>t[0]===k)?k:'all';try{localStorage.setItem('sd-tab',S.tab)}catch(e){}render();refresh()}
+function setTab(k){S.tab=TABS.some(t=>t[0]===k)?k:'all';if(secOf(S.tab)==='scores'){S.lastLg=S.tab;try{localStorage.setItem('sd-lastlg',S.tab)}catch(e){}}window.scrollTo(0,0);try{localStorage.setItem('sd-tab',S.tab)}catch(e){}render();refresh()}
 function route(){
   if(readSync()){setTab('favs');return}
   if(readPicks()){setTab('picks');return}
@@ -1852,7 +1885,7 @@ setInterval(tickLabel,1000);
 function setTheme(light){document.documentElement.classList.toggle('light',light);$('th').textContent=light?'☾':'☀';$('th').title=light?'Switch to dark mode':'Switch to light mode';document.querySelector('meta[name=theme-color]')?.setAttribute('content',light?'#ffffff':'#07080b');try{localStorage.setItem('sd-theme',light?'light':'dark')}catch(e){}}
 function setCompact(on){document.documentElement.classList.toggle('compact',on);$('cp').setAttribute('aria-pressed',on);try{localStorage.setItem('sd-compact',on?'1':'0')}catch(e){}}
 try{setTheme(localStorage.getItem('sd-theme')==='light');setCompact(localStorage.getItem('sd-compact')==='1');const mo=localStorage.getItem('sd-more');if(MORE[mo])S.more=mo}catch(e){}
-try{const t=localStorage.getItem('sd-tab');if(t)S.tab=t;const sc=localStorage.getItem('sd-soc');if(SOC.includes(sc))S.soc=sc;if(localStorage.getItem('sd-alerts')==='1'){S.alerts=true;$('al').textContent='Alerts on'}}catch(e){}
+try{const t=localStorage.getItem('sd-tab');if(t)S.tab=t;const ll=localStorage.getItem('sd-lastlg');if(LGT.some(x=>x[0]===ll))S.lastLg=ll;const sc=localStorage.getItem('sd-soc');if(SOC.includes(sc))S.soc=sc;if(localStorage.getItem('sd-alerts')==='1'){S.alerts=true;$('al').textContent='Alerts on'}}catch(e){}
 document.addEventListener('input',e=>{if(e.target.id==='f1t'){const T=+e.target.value;$('f1tl').textContent=new Date(T).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})}});
 document.addEventListener('change',e=>{if(e.target.dataset?.date&&e.target.value){const[y,m,d]=e.target.value.split('-').map(Number);goDate(e.target.dataset.date,new Date(y,m-1,d));return}if(e.target.id==='f1t'&&S.ft){S.ft.T=+e.target.value;S.ft.follow=false;f1Snap().then(renderDetail)}});
 const h0=location.hash.slice(1);if(TABS.some(t=>t[0]===h0))S.tab=h0;readSync();readPicks();
