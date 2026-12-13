@@ -16,6 +16,7 @@ This list is kept up to date with every change.
 - Tabs for All sports, ★ Favorites, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1, More sports, Picks and Fantasy. Each tab shows how many games are live.
 - Scores update on their own: every 15 seconds while a game is live, every minute otherwise.
 - Game cards show the score, clock, TV channels, records, the betting line and a win-probability bar.
+- **"Night Stadium" design**: dark scoreboard look with a lime accent, team-color strips on every game card and a red glow on live games.
 - **Light and dark mode** (☀/☾ button) and a **compact view** (▤ button) that fits more games on screen. Both are remembered.
 - Date picker with Prev, Today and Next, plus **Next games »**, which jumps to the next day (or football week, or soccer match week) with games, even across an offseason.
 - Soccer league chips for the Premier League, Champions League, La Liga and MLS.
