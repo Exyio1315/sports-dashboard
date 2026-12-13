@@ -4,6 +4,9 @@ All updates to the live sports dashboard. Newest first.
 
 ## 2026-12-13
 
+### Fixed
+- **Smoother scrolling**, especially on game pages: removed the blur effects behind the header and game page and the fixed background repaint that made scrolling lag. The look stays the same.
+
 ### Changed
 - **New look ("Night Stadium")**: a full visual redesign. Deep navy-black background with a faint stadium grid, an electric lime accent, a stadium-scoreboard display font for scores and headings, and a broadcast-style mono font for clocks and stats.
 - Game cards carry a **team-color strip** along the top (away color on the left, home on the right), lift on hover, and live games glow red.
