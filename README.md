@@ -42,7 +42,7 @@ Tap any game for its own page:
 - ESPN predictions and odds-implied percentages.
 - **Where to watch**: TV channels and streaming services, including which are local to one team's market.
 - **Highlights**: ESPN video clips that play right on the game page.
-- **Play-by-play** with three filters: **Key plays** (scores, turnovers and any play that swung the win probability by 8% or more), **Scoring** and **All plays**. Each play shows the clock, score and how much it moved the odds. In football, tap any drive in **All drives** to see its plays; scoring drives are marked.
+- **Play-by-play** with three filters: **Key plays** (scores, turnovers and any play that swung the win probability by 8% or more; in basketball, lead changes, ties and clutch baskets), **Scoring** and **All plays**. Each play shows the clock, score and how much it moved the odds. In football, tap any drive in **All drives** to see its plays; scoring drives are marked.
 - **Add to calendar** on upcoming games: **+ Google Calendar** opens Google Calendar with the game filled in, and **+ Apple / Outlook** downloads it as a calendar file.
 - **⊞ Add to Multi-view** on every game.
 - **Form and head-to-head**: each team's last five results (W/L) and the season series between the two teams.

@@ -1602,20 +1602,21 @@ function keyPlays(s,hc,kind){
   const sq=p=>(p.period?.number||0)*1e6+(p.sequenceNumber!=null?+p.sequenceNumber:0);
   if(list.some(p=>p.sequenceNumber!=null))list.sort((x,y)=>sq(x)-sq(y));
   const wpd=new Map();const wp=s.winprobability||[];wp.forEach((w,i)=>{if(i)wpd.set(String(w.playId),w.homeWinPercentage-wp[i-1].homeWinPercentage)});
-  const big=/interception|fumble|turnover|blocked|safety|touchdown|field goal|penalty shot|ejection|home run|grand slam|triple play|fight|power play goal/i;
+  const big={fb:/intercept|fumble|safety|blocked|touchdown|field goal/i,hk:/^goal|penalty|fight/i,bb:/home run|grand slam|triple play/i}[kind]||/^$/;
   const short=t=>/intercept/i.test(t)?'INT':/fumble/i.test(t)?'Fumble':/safety/i.test(t)?'Safety':/blocked/i.test(t)?'Blocked':/grand slam/i.test(t)?'Grand slam':/home run/i.test(t)?'HR':/triple play/i.test(t)?'Triple play':/penalty shot/i.test(t)?'Penalty shot':/ejection/i.test(t)?'Ejection':/fight/i.test(t)?'Fight':/turnover/i.test(t)?'Turnover':/touchdown/i.test(t)?'TD':/field goal/i.test(t)?'FG':t.slice(0,14);
-  const isKey=p=>p.scoringPlay||Math.abs(wpd.get(String(p.id))||0)>=0.08||big.test(p.type?.text||'');
+  const lc=new Set();if(kind==='bk'){let pm=0;for(const p of list){if(!p.scoringPlay||p.homeScore==null)continue;const m=Math.sign((+p.homeScore)-(+p.awayScore));const late=(p.period?.number||0)>=4&&/^([01]:\d\d|\d+(\.\d)?)$/.test(p.clock?.displayValue||'')&&Math.abs(p.homeScore-p.awayScore)<=5;if(m!==pm||m===0||late)lc.add(p);pm=m}}
+  const isKey=p=>(kind==='bk'?lc.has(p):p.scoringPlay)||Math.abs(wpd.get(String(p.id))||0)>=0.08||(p.type?.text&&big.test(p.type.text));
   const f=S.kp||'key';
   const shown=(f==='score'?list.filter(p=>p.scoringPlay):f==='key'?list.filter(isKey):list).slice().reverse();
   const lim=f==='all'?80:40;
   const tl=id=>String(id)===String(h.team?.id)?h:String(id)===String(a.team?.id)?a:null;
   const row=p=>{const t=tl(p.team?.id);const d=wpd.get(String(p.id));const ds=d!=null&&Math.abs(d)>=0.03?`<span class="mv" style="color:${vis(d>0?hcl:ac)}" title="Win probability change">${d>0?'▲':'▼'}${Math.round(Math.abs(d)*100)}% ${esc(d>0?h.team?.abbreviation:a.team?.abbreviation)}</span>`:'';
-    const tag=p.scoringPlay?`<span class="kt sc">${esc(kind==='fb'&&/field goal/i.test(p.type?.text||'')?'FG':kind==='fb'&&/touchdown/i.test(p.type?.text||p.text)?'TD':kind==='bb'?'RUN':kind==='hk'?'GOAL':'SCORE')}</span>`:big.test(p.type?.text||'')?`<span class="kt">${esc(short(p.type?.text||''))}</span>`:'';
+    const tag=p.scoringPlay?`<span class="kt sc">${esc(kind==='fb'&&/field goal/i.test(p.type?.text||'')?'FG':kind==='fb'&&/touchdown/i.test(p.type?.text||p.text)?'TD':kind==='bb'?'RUN':kind==='hk'?'GOAL':kind==='bk'?(/three point/i.test(p.text)?'3PT':/free throw/i.test(p.text)?'FT':'2PT'):'SCORE')}${lc.has(p)?' · '+(p.homeScore===p.awayScore?'TIE':'LEAD'):''}</span>`:p.type?.text&&big.test(p.type.text)?`<span class="kt">${esc(short(p.type?.text||''))}</span>`:'';
     return`<div class="li kp${p.scoringPlay?' scp':''}">${t?img(logo(t.team)):'<span class="nologo" style="width:22px;height:22px"></span>'}<div>${tag}${esc(p.text)} ${ds}</div><div class="m">${esc(perLab(kind,p.period?.number))} ${esc(p.clock?.displayValue||'')}${p.awayScore!=null?`<br><b style="color:var(--ink)">${esc(p.awayScore)}-${esc(p.homeScore)}</b>`:''}</div></div>`};
   const ch=[['key','Key plays'],['score','Scoring'],['all','All plays']];
   return`<div class="box"><h4>Play-by-play</h4><div class="chips">${ch.map(([x,n])=>`<button class="chip" data-kp="${x}" aria-pressed="${f===x}">${n}</button>`).join('')}</div>
   ${shown.length?`<div class="list" style="max-height:480px">${shown.slice(0,lim).map(row).join('')}</div>${shown.length>lim?`<p class="note" style="margin:8px 0 0">Showing the latest ${lim} of ${shown.length}.</p>`:''}`:`<p class="note" style="margin:0">${f==='score'?'No scoring plays yet.':'No key plays yet.'}</p>`}
-  <p class="pred" style="margin:8px 0 0">Key plays are scores, turnovers and any play that moved the win probability by 8% or more. Newest first.</p></div>`;
+  <p class="pred" style="margin:8px 0 0">${kind==='bk'?'Key plays are lead changes, ties, clutch baskets and any play that moved the win probability by 8% or more.':'Key plays are scores, turnovers, big moments and any play that moved the win probability by 8% or more.'} Newest first.</p></div>`;
 }
 // ---------- watch guide ----------
 const TYP={fb:7,bk:8,hk:1,bb:2,sc:1};
@@ -1639,7 +1640,7 @@ function excite(k,e){
   }else if(st.state==='pre'){
     const pr=pred(c);const L=lineOf(c);
     const close=pr?.h!=null?1-Math.abs(2*pr.h-1):L?.hs!=null?Math.max(0,1-Math.abs(L.hs)/(TYP[kind]*2)):0.45;
-    sc=12+30*close;if(close>0.8)why.push('Toss-up');
+    sc=12+30*close;if(close>0.9)why.push('Toss-up');
   }else return null;
   if(isFav(k,h.team?.id)||isFav(k,a.team?.id)){sc+=25;why.unshift('Your team')}
   const rk=x=>{const r=x.curatedRank?.current;return r&&r<=25?r:null};const nr=[rk(a),rk(h)].filter(Boolean).length;
