@@ -2,6 +2,16 @@
 
 All updates to the live sports dashboard. Newest first.
 
+## 2026-12-19
+
+### Added
+- **Sync across devices with Google sign-in.** Sign in once on each device and your favorites, picks, line history, fantasy league, Multi-view games and settings (theme, compact view, last sport) stay in step automatically, live. Works for anyone who visits the site, each with their own account. Uses Firebase (free tier) with rules that only let you read and write your own data.
+- First sign-in on a device combines the teams you already follow there with the ones in your account, so nothing is lost.
+- ☁ button in the header shows whether you're synced (desktop and tablet; on phones it lives on the Favorites tab).
+
+### Changed
+- "Sync to another device" is now "Send a one-time link" and only shows when you're not signed in.
+
 ## 2026-12-13
 
 ### Changed: navigation
