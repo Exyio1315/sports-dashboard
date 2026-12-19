@@ -209,6 +209,12 @@ html.compact .tm .score{font-size:25px}html.compact .tm .rec{display:none}
 .mrow .sets{display:flex;gap:8px;font:800 19px var(--fd);font-variant-numeric:tabular-nums}.mrow.w{font-weight:600}.mrow.l{opacity:.5}
 .lb td:nth-child(2){text-align:left;white-space:nowrap}
 .sync input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:9px;font:12px var(--fm);margin-top:8px}
+.csync{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.csync h4{margin:0 0 4px}
+.csync.on{border-color:var(--acc)}
+.gbtn{border-color:var(--acc);font-weight:600}
+#cs.on{color:var(--acc);border-color:var(--acc)}
+@media(max-width:600px){#cs{display:none}}
 .banner{background:linear-gradient(90deg,rgba(200,255,46,.1),transparent 60%),var(--panel);border:1px solid var(--acc);border-radius:var(--r);padding:13px 15px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .brk{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;align-items:stretch}
 .brk .rd{flex:0 0 200px;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
@@ -396,7 +402,7 @@ main{padding:14px 10px 50px}
 </head>
 <body>
 <header>
-  <div class="top"><h1><span class="mk" aria-hidden="true"></span><span>Live sports</span><small>dashboard</small></h1><div class="srch"><input id="q" type="search" placeholder="Search teams, drivers or games" autocomplete="off" aria-label="Search teams, drivers or games"><div id="qr" hidden></div></div><div class="upd"><span class="dot" id="dot"></span><span id="upd">Loading…</span><button class="btn" id="inst" hidden title="Install as an app">⤓<span class="hm"> Install</span></button><button class="btn" id="th" title="Switch light or dark mode" aria-label="Switch light or dark mode">☀</button><button class="btn" id="cp" aria-pressed="false" title="Compact view: fit more games on screen">▤<span class="hm"> Compact</span></button><button class="btn" id="al" title="Pop-up and sound alerts for your teams">Alerts off</button><button class="btn" id="rf" title="Refresh now" aria-label="Refresh now">↻<span class="hm"> Refresh</span></button></div></div>
+  <div class="top"><h1><span class="mk" aria-hidden="true"></span><span>Live sports</span><small>dashboard</small></h1><div class="srch"><input id="q" type="search" placeholder="Search teams, drivers or games" autocomplete="off" aria-label="Search teams, drivers or games"><div id="qr" hidden></div></div><div class="upd"><span class="dot" id="dot"></span><span id="upd">Loading…</span><button class="btn" id="inst" hidden title="Install as an app">⤓<span class="hm"> Install</span></button><button class="btn" id="cs" hidden aria-label="Sync across devices">☁</button><button class="btn" id="th" title="Switch light or dark mode" aria-label="Switch light or dark mode">☀</button><button class="btn" id="cp" aria-pressed="false" title="Compact view: fit more games on screen">▤<span class="hm"> Compact</span></button><button class="btn" id="al" title="Pop-up and sound alerts for your teams">Alerts off</button><button class="btn" id="rf" title="Refresh now" aria-label="Refresh now">↻<span class="hm"> Refresh</span></button></div></div>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
   <nav class="lgs" id="lgs" aria-label="Sports"></nav>
 </header>
@@ -429,6 +435,11 @@ const secOf=t=>LGT.some(x=>x[0]===t)?'scores':t;
 const TABS=[['all','All sports'],['favs','★ Favorites'],['watch','📺 Watch guide'],['mv','⊞ Multi-view'],['nfl','NFL'],['cfb','College Football'],['nba','NBA'],['cbb','College Basketball'],['nhl','NHL'],['mlb','MLB'],['soccer','Soccer'],['f1','Formula 1'],['more','More sports'],['picks','Picks'],['fantasy','Fantasy']];
 const MORE={tennis:{name:'Tennis'},golf:{name:'Golf',path:'golf/pga'},ufc:{name:'UFC',path:'mma/ufc'},nascar:{name:'NASCAR',path:'racing/nascar-premier'}};
 const W='https://site.web.api.espn.com/apis/v2/sports/';
+// Paste the Firebase web config here (Firebase console > Project settings > Your apps). null turns account sync off.
+const FBCFG=null;
+const FBU='https://www.gstatic.com/firebasejs/13.5.1/';
+const SYNCK=['sd-fav','sd-favp','sd-theme','sd-compact','sd-lines','sd-picks','sd-group','sd-res','sd-pname','sd-fan','sd-mv','sd-soc','sd-more','sd-lastlg'];
+const CS={user:null,fb:null,ref:null,applying:false,timer:null,dirty:new Set(),unsub:null,first:false,st:'',busy:false};
 let FAV={},FAVP={};try{FAV=JSON.parse(localStorage.getItem('sd-fav')||'{}');FAVP=JSON.parse(localStorage.getItem('sd-favp')||'{}')}catch(e){}
 const S={tab:'all',psum:{},wb:{},mvs:{},mv:[],kp:'key',wf:'all',mvPick:false,wpv:null,odrv:{},post:{},pkLg:'nfl',fan:null,fanD:null,more:'golf',tn:'atp',mb:{},syncIn:null,pm:{},tsched:{},preg:{},pq:[],soc:'epl',view:{},stands:{},reg:{},snap:{},bt:0,alerts:false,ft:null,boards:{},nav:{},det:null,sum:null,f1ev:null,f1sess:null,stand:null,per:'all',updated:0,err:null,timer:null,busy:false};
 
@@ -1425,7 +1436,7 @@ const b64u={en:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').repla
 function syncLink(){const slim=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([,x])=>x!=null&&x!==''))]));
   return location.origin+location.pathname+'#sync='+b64u.en(JSON.stringify({v:1,f:slim(FAV),p:slim(FAVP)}))}
 function syncBanner(){
-  let h='';
+  let h=csPanel();
   if(S.syncIn){const nt=Object.keys(S.syncIn.f||{}).length,np=Object.keys(S.syncIn.p||{}).length;
     h+=`<div class="banner"><div style="flex:1 1 260px"><b>Favorites from a share link</b><br><span class="pred">${nt} team${nt===1?'':'s'} and ${np} player${np===1?'':'s'} or driver${np===1?'':'s'}.</span></div><button class="btn" data-sync="merge">Add to mine</button><button class="btn" data-sync="replace">Replace mine</button><button class="btn" data-sync="no">Dismiss</button></div>`}
   if(S.syncOut)h+=`<div class="box sync" style="margin-bottom:14px"><h4>Sync to another device</h4><p class="note" style="margin:0">Open this link on your other device (text or email it to yourself). It brings over every team, player and driver you follow. ${S.syncOut.copied?'<b>Copied to your clipboard.</b>':''}</p><input readonly value="${esc(S.syncOut.url)}" onclick="this.select()" aria-label="Share link"></div>`;
@@ -1541,7 +1552,7 @@ async function loadTeamScheds(){
 function renderFavs(){
   const ts=Object.entries(FAV),ps=Object.keys(FAVP);
   if(!ts.length&&!ps.length)return syncBanner()+`<div class="bar"><h2>Favorites</h2></div><div class="empty">Nothing followed yet. Tap ☆ Follow on any game page, a standings row, a box score, F1 results, or search for a team or player at the top. Everything you follow collects here.</div>`;
-  let h=syncBanner()+`<div class="bar"><h2>Favorites</h2><div class="nav"><button class="btn" data-sync="copy">Sync to another device</button><button class="btn" id="al2">${S.alerts?'Alerts on':'Turn on alerts'}</button></div></div><p class="note">Alerts pop up while this page is open: team scores, kick-offs and finals, and every time a player you follow scores.</p>`;
+  let h=syncBanner()+`<div class="bar"><h2>Favorites</h2><div class="nav">${FBCFG&&CS.user?'':'<button class="btn" data-sync="copy">'+(FBCFG?'Send a one-time link':'Sync to another device')+'</button>'}<button class="btn" id="al2">${S.alerts?'Alerts on':'Turn on alerts'}</button></div></div><p class="note">Alerts pop up while this page is open: team scores, kick-offs and finals, and every time a player you follow scores.</p>`;
   const g=favGames();
   if(g.length)h+=`<div class="sec"><h3>Your teams' games</h3></div><div class="grid">${g.map(([k,e])=>card(k,e)).join('')}</div>`;
   h+=favSched();
@@ -1893,6 +1904,66 @@ render();refresh().then(route);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.bip=e;$('inst').hidden=false});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fanin')fanAction('go');if(e.key==='Enter'&&e.target.id==='pname')pickAction('name')});
+// ---------- account sync: favorites, picks and settings on every device ----------
+const _lsSet=Storage.prototype.setItem,_lsRm=Storage.prototype.removeItem;
+const lsRaw=(k,v)=>{try{v==null?_lsRm.call(localStorage,k):_lsSet.call(localStorage,k,v)}catch(e){}};
+const csMeta=()=>{try{return JSON.parse(localStorage.getItem('sd-sync-t')||'{}')}catch(e){return{}}};
+const csSetMeta=m=>lsRaw('sd-sync-t',JSON.stringify(m));
+const isLS=s=>{try{return s===localStorage}catch(e){return false}};
+function csTouch(k){if(CS.applying)return;const m=csMeta();m[k]=Date.now();csSetMeta(m);if(CS.user){CS.dirty.add(k);csSoon(1500)}}
+function csSoon(ms){clearTimeout(CS.timer);CS.timer=setTimeout(csPush,ms)}
+// Every saved setting goes through localStorage, so stamp the synced keys there.
+Storage.prototype.setItem=function(k,v){const sk=isLS(this)&&SYNCK.includes(k);const old=sk?this.getItem(k):null;_lsSet.call(this,k,v);if(sk&&old!==String(v))csTouch(k)};
+Storage.prototype.removeItem=function(k){const sk=isLS(this)&&SYNCK.includes(k)&&this.getItem(k)!==null;_lsRm.call(this,k);if(sk)csTouch(k)};
+function csStatus(s){CS.st=s;const el=$('csst');if(el)el.textContent=s;csIcon()}
+function csIcon(){const b=$('cs');if(!b)return;b.hidden=!FBCFG;b.classList.toggle('on',!!CS.user);b.title=CS.user?'Synced to your account: '+(CS.user.email||''):'Sync favorites and settings across your devices'}
+async function csLoad(){if(CS.fb)return CS.fb;if(!CS.fbP)CS.fbP=Promise.all(['app','auth','firestore'].map(x=>import(FBU+'firebase-'+x+'.js'))).then(([a,u,f])=>{const app=a.initializeApp(FBCFG);CS.fb={u,f,auth:u.getAuth(app),db:f.getFirestore(app)};return CS.fb}).catch(e=>{CS.fbP=null;throw e});return CS.fbP}
+async function csPush(){if(!CS.user||!CS.dirty.size||!CS.ref)return;const m=csMeta(),k={};for(const key of CS.dirty)k[key]={t:m[key]||Date.now(),v:localStorage.getItem(key)};CS.dirty.clear();
+  try{await CS.fb.f.setDoc(CS.ref,{k,at:Date.now()},{merge:true});csStatus('All changes saved to your account.')}catch(e){for(const key in k)CS.dirty.add(key);csStatus('Couldn\'t save just now. Trying again soon.');csSoon(30000)}}
+const OBJK=['sd-fav','sd-favp','sd-lines','sd-picks','sd-group','sd-res'];
+function csApply(data){const R=data?.k||{},m=csMeta(),ch=[];
+  if(CS.first){// first sign-in on this device: keep what's already here, and combine followed teams with the account's
+    CS.first=false;for(const key of SYNCK){const lv=localStorage.getItem(key);if(lv==null)continue;
+      if(OBJK.includes(key)&&R[key]?.v){try{const mg=JSON.stringify({...JSON.parse(R[key].v),...JSON.parse(lv)});if(mg!==R[key].v){lsRaw(key,mg);m[key]=Date.now();if(mg!==lv)ch.push(key)}else m[key]=R[key].t}catch(e){}}
+      else if(!m[key])m[key]=1}}
+  CS.applying=true;try{for(const key of SYNCK){const r=R[key];if(r&&r.t>(m[key]||0)){lsRaw(key,r.v);m[key]=r.t;ch.push(key)}}}finally{CS.applying=false}
+  csSetMeta(m);
+  for(const key of SYNCK)if((m[key]||0)>(R[key]?.t||0))CS.dirty.add(key);
+  if(CS.dirty.size)csSoon(400);else csStatus('All changes saved to your account.');
+  if(ch.length)reloadStored(ch);
+}
+function reloadStored(ch){
+  const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+  FAV=J('sd-fav',{});FAVP=J('sd-favp',{});LINES=J('sd-lines',{});PICKS=J('sd-picks',{});GROUP=J('sd-group',{});S.res=J('sd-res',{});
+  if(ch.includes('sd-fan')){S.fan=J('sd-fan',null);S.fanD=null}
+  S.mv=J('sd-mv',[]).filter(x=>/^[a-z0-9]+:\d+$/.test(x)).slice(0,4);
+  CS.applying=true;try{setTheme(localStorage.getItem('sd-theme')==='light');setCompact(localStorage.getItem('sd-compact')==='1')}finally{CS.applying=false}
+  const mo=localStorage.getItem('sd-more');if(MORE[mo])S.more=mo;const sc=localStorage.getItem('sd-soc');if(SOC.includes(sc))S.soc=sc;const ll=localStorage.getItem('sd-lastlg');if(LGT.some(x=>x[0]===ll))S.lastLg=ll;
+  render();if(ch.some(k=>/fav|soc|more|mv/.test(k)))refresh();
+}
+async function csWatch(){const fb=await csLoad();if(CS.watching)return;CS.watching=true;
+  try{await fb.u.getRedirectResult(fb.auth)}catch(e){}
+  fb.u.onAuthStateChanged(fb.auth,user=>{CS.unsub?.();CS.unsub=null;CS.user=user;CS.busy=false;
+    if(!user){CS.ref=null;csStatus('');render();return}
+    lsRaw('sd-sync-on','1');CS.first=localStorage.getItem('sd-sync-uid')!==user.uid;lsRaw('sd-sync-uid',user.uid);
+    CS.ref=fb.f.doc(fb.db,'sync',user.uid);csStatus('Syncing…');render();
+    CS.unsub=fb.f.onSnapshot(CS.ref,s=>csApply(s.data()),e=>csStatus('Sync is paused: '+(e.code||e.message)))})}
+async function csSignIn(){if(!FBCFG)return;CS.busy=true;csStatus('Opening Google sign-in…');
+  try{const fb=CS.fb||await csLoad();csWatch();const p=new fb.u.GoogleAuthProvider();
+    try{await fb.u.signInWithPopup(fb.auth,p)}catch(e){if(/popup-blocked|operation-not-supported|cancelled-popup/.test(e.code||'')){lsRaw('sd-sync-on','1');await fb.u.signInWithRedirect(fb.auth,p)}else throw e}}
+  catch(e){CS.busy=false;csStatus(/popup-closed/.test(e.code||'')?'':'Sign-in didn\'t work: '+(e.code||e.message));render()}}
+async function csSignOut(){CS.unsub?.();CS.unsub=null;clearTimeout(CS.timer);await csPush();try{await CS.fb?.u.signOut(CS.fb.auth)}catch(e){}lsRaw('sd-sync-on',null);lsRaw('sd-sync-uid',null);CS.user=null;csStatus('');toast('Signed out','Your favorites and settings stay on this device, and stop syncing.');render()}
+function csPanel(){if(!FBCFG)return'';
+  if(location.protocol==='file:')return`<div class="box csync" id="csync"><h4>☁ Sync across devices</h4><p class="note" style="margin:0">Sign-in works on the online version. <a href="https://exyio1315.github.io/sports-dashboard/#favs">Open it here</a>.</p></div>`;
+  if(!CS.fb)csLoad().catch(()=>{});// load early so the sign-in pop-up opens straight from the tap
+  if(CS.user)return`<div class="box csync on" id="csync"><div style="flex:1 1 240px"><h4>☁ Synced to your account</h4><p class="note" style="margin:0">Signed in as <b>${esc(CS.user.email||CS.user.displayName||'you')}</b>. Favorites, picks, lines, fantasy league, multi-view and theme stay the same on every device you sign in on. <span id="csst">${esc(CS.st)}</span></p></div><button class="btn" data-cs="out">Sign out</button></div>`;
+  return`<div class="box csync" id="csync"><div style="flex:1 1 240px"><h4>☁ Keep this on all your devices</h4><p class="note" style="margin:0">Sign in once on each phone or computer and your favorites, picks and settings update on all of them by themselves. Free, and only you can see your data. <span id="csst">${esc(CS.st)}</span></p></div><button class="btn gbtn" data-cs="in" ${CS.busy?'disabled':''}>Sign in with Google</button></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cs],#cs');if(!t)return;
+  if(t.id==='cs'){location.hash='favs';setTimeout(()=>$('csync')?.scrollIntoView({block:'center'}),60);return}
+  if(t.dataset.cs==='in')csSignIn();else if(t.dataset.cs==='out')csSignOut()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&CS.dirty.size)csPush()});
+csIcon();
+if(FBCFG&&location.protocol!=='file:'&&localStorage.getItem('sd-sync-on')==='1')csWatch().catch(()=>csStatus('Sync couldn\'t load. Check your connection.'));
 }
 </script>
 </body>
