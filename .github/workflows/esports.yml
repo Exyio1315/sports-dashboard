@@ -1,0 +1,38 @@
+# Refreshes the CS2 and Rainbow Six Siege matches the dashboard shows.
+# Needs a repository secret named PANDASCORE_TOKEN. Without it, runs do nothing.
+name: Esports matches
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/fetch-esports.mjs, .github/workflows/esports.yml]
+permissions:
+  contents: write
+concurrency:
+  group: esports
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Fetch matches
+        env:
+          PANDASCORE_TOKEN: ${{ secrets.PANDASCORE_TOKEN }}
+        run: node scripts/fetch-esports.mjs out/esports.json
+      # The data branch only ever holds one commit, so refreshes don't fill up the history or rebuild the site.
+      - name: Publish to the data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f out/esports.json ] || exit 0
+          cd out
+          git init -q -b data
+          git add esports.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Refresh esports matches'
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data

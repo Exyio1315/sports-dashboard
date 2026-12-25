@@ -8,7 +8,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const CACHEABLE = u => u.origin === self.location.origin ||
-  /(^|\.)espn\.com$|espncdn\.com$|fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  /(^|\.)espn\.com$|espncdn\.com$|fonts\.(googleapis|gstatic)\.com$|^raw\.githubusercontent\.com$/.test(u.hostname);
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;

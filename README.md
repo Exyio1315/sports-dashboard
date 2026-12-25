@@ -1,10 +1,10 @@
 # Live sports dashboard
 
-Live scores, schedules, predictions and game graphics for the NFL, college football, NBA, college basketball, NHL, MLB, soccer (Premier League, Champions League, La Liga, MLS), Formula 1, tennis (ATP and WTA), golf (PGA Tour), UFC and NASCAR.
+Live scores, schedules, predictions and game graphics for the NFL, college football, NBA, college basketball, NHL, MLB, soccer (Premier League, Champions League, La Liga, MLS), Formula 1, tennis (ATP and WTA), golf (PGA Tour), UFC, NASCAR, and CS2 and Rainbow Six Siege esports.
 
 **Open it:** https://exyio1315.github.io/sports-dashboard/
 
-- Data comes from ESPN's public feeds, plus OpenF1 for F1 timing. No accounts or keys are needed.
+- Data comes from ESPN's public feeds, plus OpenF1 for F1 timing. Visitors need no accounts or keys. CS2 and Siege matches come from PandaScore (see [Esports data](#esports-data)).
 - Your followed teams, players and alerts are saved in your own browser.
 - See [CHANGELOG.md](CHANGELOG.md) for what changed in each update.
 
@@ -13,7 +13,7 @@ Live scores, schedules, predictions and game graphics for the NFL, college footb
 This list is kept up to date with every change.
 
 ### Scores and schedules
-- **Navigation** has six main sections: **Scores**, **★ Favorites**, **▶ Watch** (the watch guide), **⊞ Multi-view**, **Picks** and **Fantasy**. Under Scores, a row of sport chips picks All, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, Formula 1 or More sports, and each chip shows how many games are live. Scores remembers the last sport you opened.
+- **Navigation** has six main sections: **Scores**, **★ Favorites**, **▶ Watch** (the watch guide), **⊞ Multi-view**, **Picks** and **Fantasy**. Under Scores, a row of sport chips picks All, NFL, College Football, NBA, College Basketball, NHL, MLB, Soccer, CS2, Siege, Formula 1 or More sports, and each chip shows how many games are live. Scores remembers the last sport you opened.
 - On phones the six sections sit in a bar along the bottom of the screen, like an app, and the sport chips scroll sideways at the top. The browser Back button steps back through sections, sports and game pages.
 - Scores update on their own: every 15 seconds while a game is live, every minute otherwise.
 - Game cards show the score, clock, TV channels, records and a win-probability bar. Upcoming games also show the **betting line**: spread, over/under and moneyline, with ▲▼ when the line has moved since it opened.
@@ -66,6 +66,12 @@ Tap any game for its own page:
 - **UFC**: the full fight card with weight classes, records and results, main event first, plus upcoming events.
 - **NASCAR**: Cup Series race results or running order, plus the upcoming schedule.
 
+### CS2 and Rainbow Six Siege
+- Schedules, live map scores and results from the last week to two weeks ahead, with event, stage, best-of format and stream links.
+- CS2 shows top events first; **All matches** adds smaller tournaments. On days with only smaller tournaments, those show right away.
+- Match pages show who won each map and each team's recent form. Follow teams for alerts, add matches to your calendar, Multi-view or Picks, and find them in search and the Watch guide.
+- Scores run several minutes behind the live match, and a match appears once both teams are known.
+
 ### Standings and playoff brackets
 - Standings for every league, grouped by conference and division, with playoff seeds marked.
 - **Playoff brackets** (Bracket button) for the NFL, NBA, NHL and college football. College football shows the real College Football Playoff bracket. The NFL, NBA and NHL show a bracket projected from today's standings until the playoffs start, then the real matchups and series scores.
@@ -96,3 +102,11 @@ Tap any game for its own page:
 ### Works on phones
 - Layout adjusts to phone screens: full-screen game pages, swipeable tabs, a stacked header and full-width controls.
 - Add it to your home screen from your phone's browser to open it like an app.
+
+## Esports data
+
+The PandaScore API needs a private token, so the page never calls it directly. A scheduled GitHub Action (`.github/workflows/esports.yml`) asks for new matches every 5 minutes (GitHub can run it late) and publishes `esports.json` to the `data` branch, which the page reads.
+
+- **Setup:** create a free [PandaScore](https://pandascore.co/pricing) account, then add its token as a repository secret named `PANDASCORE_TOKEN` (Settings > Secrets and variables > Actions). To load matches right away, run **Esports matches** from the Actions tab.
+- Without the secret, the runs do nothing and the CS2 and Siege tabs say matches aren't available.
+- GitHub pauses scheduled actions after 60 days without repository activity. If the tab says the feed looks stuck, re-enable the workflow in the Actions tab.
