@@ -3,7 +3,7 @@
 name: Esports matches
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '7,22,37,52 * * * *' # off the busy minutes, when GitHub drops scheduled runs
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,23 +16,30 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Fetch matches
+      # GitHub often starts scheduled runs late, so while a match is live or about to start
+      # one run keeps refreshing every 4 minutes for up to 50 minutes.
+      # The data branch only ever holds one commit, so refreshes don't fill up the history or rebuild the site.
+      - name: Fetch and publish matches
         env:
           PANDASCORE_TOKEN: ${{ secrets.PANDASCORE_TOKEN }}
-        run: node scripts/fetch-esports.mjs out/esports.json
-      # The data branch only ever holds one commit, so refreshes don't fill up the history or rebuild the site.
-      - name: Publish to the data branch
-        env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          [ -f out/esports.json ] || exit 0
-          cd out
-          git init -q -b data
-          git add esports.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Refresh esports matches'
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+          while true; do
+            rm -rf out
+            node scripts/fetch-esports.mjs out/esports.json
+            [ -f out/esports.json ] || break
+            (
+              cd out
+              git init -q -b data
+              git add esports.json
+              git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Refresh esports matches'
+              git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+            )
+            [ "$SECONDS" -lt 3000 ] && node scripts/fetch-esports.mjs --active out/esports.json || break
+            sleep 240
+          done
