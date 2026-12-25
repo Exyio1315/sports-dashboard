@@ -6,7 +6,7 @@ All updates to the live sports dashboard. Newest first.
 
 ### Added
 - **CS2 and Rainbow Six Siege matches**: new CS2 and Siege chips under Scores, plus sections on the All tab. Schedules, live map scores and results, with the event, stage, best-of format and stream links on each match page.
-- CS2 opens on **Top events**; tap **All matches** to include smaller tournaments.
+- CS2 opens on **Top events**; tap **All matches** to include smaller tournaments. Days with only smaller tournaments show them right away.
 - Esports teams work with Favorites, alerts, team pages, search, the Watch guide, Multi-view, Picks and the calendar buttons.
 - Match data comes from PandaScore through a GitHub Action (`.github/workflows/esports.yml`), which needs a `PANDASCORE_TOKEN` repository secret.
 

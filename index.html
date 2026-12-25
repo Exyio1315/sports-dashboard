@@ -487,7 +487,9 @@ async function esGet(url){
     let y=q.get('dates')||ymd(new Date()),l=on(y);
     if(!q.get('dates')){l=L.filter(m=>m.s==='in'||ymd(new Date(m.d))===y);
       if(!l.length){const nx=L.filter(m=>m.s==='pre'&&new Date(m.d)>new Date()).sort((a,b)=>new Date(a.d)-new Date(b.d))[0];if(nx){y=ymd(new Date(nx.d));l=on(y)}}}
-    return{events:ev(l),day:{date:iso(pYmd(y))},_upd:d.updated};
+    // On days with only smaller CS2 tournaments, show them instead of an empty page.
+    const evs=ev(l);if(evs.every(e=>e.minor))for(const e of evs)e.minor=false;
+    return{events:evs,day:{date:iso(pYmd(y))},_upd:d.updated};
   }
   if(rest==='summary'){
     const m=L.find(x=>String(x.id)===q.get('event'));if(!m)return{_gone:true};
@@ -501,7 +503,7 @@ async function esGet(url){
   throw new Error('match feed unavailable');
 }
 const esShow=(k,e)=>!e.minor||e.competitions[0].competitors.some(c=>isFav(k,c.team?.id));
-function esLine(comp){const m=comp.es;return m?[m.lg,m.st,m.bo?'Best of '+m.bo:''].filter(Boolean).join(' · '):''}
+function esLine(comp){const m=comp.es;const sr=/^(season \d+ )?\d{4}$/i.test(m?.sr||'')?'':m?.sr;return m?[[m.lg,sr].filter(Boolean).join(' '),m.st,m.bo?'Best of '+m.bo:''].filter(Boolean).join(' · '):''}
 function esView(s,hc){
   const m=hc.es;if(!m)return'';
   const tier={s:'S-tier (biggest events)',a:'A-tier',b:'B-tier',c:'C-tier',d:'D-tier'}[String(m.tier).toLowerCase()];
@@ -597,8 +599,8 @@ function renderLeague(k){
   h+=`<div class="bar"><h2>${esc(LG[k].name)} · ${esc(boardTitle(k,b))}</h2>${seg}<div class="nav"><button class="btn" data-nav="${k}:-1">‹ Prev</button><button class="btn" data-nav="${k}:0">Today</button><button class="btn" data-nav="${k}:1">Next ›</button><input type="date" class="btn" data-date="${k}" value="${shownDate(k)}" aria-label="Pick a date"><button class="btn" data-next="${k}" style="border-color:var(--acc)">Next games »</button></div></div>`;
   if(k==='mlb'&&b.day?.date&&new Date(b.day.date)>new Date(Date.now()+86400000*3))h+=`<p class="note">MLB is in the offseason. ESPN's next listed games are shown below.</p>`;
   if(isEs(k)){h+=esNote(b);
-    if(k==='cs2')h+=`<div class="chips"><button class="chip" data-esall="0" aria-pressed="${!S.esAll}">Top events</button><button class="chip" data-esall="1" aria-pressed="${S.esAll}">All matches${minor?` (+${minor} smaller)`:''}</button></div>`}
-  h+=ev.length?`<div class="grid">${ev.map(e=>card(k,e)).join('')}</div>`:minor?`<div class="empty">No top-event matches on this date. Tap All matches to see ${minor} smaller one${minor===1?'':'s'}.</div>`:`<div class="empty">No games ${LG[k].kind==='sc'?'this week':'on this date'}. Use Prev or Next to look around.</div>`;
+    if(minor)h+=`<div class="chips"><button class="chip" data-esall="0" aria-pressed="${!S.esAll}">Top events</button><button class="chip" data-esall="1" aria-pressed="${S.esAll}">All matches (+${minor} smaller)</button></div>`}
+  h+=ev.length?`<div class="grid">${ev.map(e=>card(k,e)).join('')}</div>`:`<div class="empty">No games ${LG[k].kind==='sc'?'this week':'on this date'}. Use Prev or Next to look around.</div>`;
   return h;
 }
 function renderAll(){

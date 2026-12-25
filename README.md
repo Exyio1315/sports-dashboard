@@ -68,7 +68,7 @@ Tap any game for its own page:
 
 ### CS2 and Rainbow Six Siege
 - Schedules, live map scores and results from the last week to two weeks ahead, with event, stage, best-of format and stream links.
-- CS2 shows top events first; **All matches** adds smaller tournaments.
+- CS2 shows top events first; **All matches** adds smaller tournaments. On days with only smaller tournaments, those show right away.
 - Match pages show who won each map and each team's recent form. Follow teams for alerts, add matches to your calendar, Multi-view or Picks, and find them in search and the Watch guide.
 - Scores run several minutes behind the live match, and a match appears once both teams are known.
 
