@@ -10,6 +10,9 @@ All updates to the live sports dashboard. Newest first.
 - Esports teams work with Favorites, alerts, team pages, search, the Watch guide, Multi-view, Picks and the calendar buttons.
 - Match data comes from PandaScore through a GitHub Action (`.github/workflows/esports.yml`), which needs a `PANDASCORE_TOKEN` repository secret.
 
+### Fixed
+- CS2 and Siege refresh more reliably: each automatic run now keeps updating while a match is live or about to start.
+
 ## 2026-12-13
 
 ### Changed: navigation

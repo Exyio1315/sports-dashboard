@@ -1,7 +1,7 @@
 // Builds esports.json (CS2 and Rainbow Six Siege matches) from the PandaScore API.
 // Runs in GitHub Actions so the API token stays in a repository secret and never reaches the page.
 // Usage: PANDASCORE_TOKEN=... node scripts/fetch-esports.mjs out/esports.json
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -54,7 +54,15 @@ export function build(raw, now) {
   return { v: 1, updated: new Date(now).toISOString(), teams, games };
 }
 
+// True while a match is live or starts within the hour, so it's worth refreshing again soon.
+export const active = (data, now) => Object.values(data.games).flat()
+  .some(m => m.s === 'in' || (m.s === 'pre' && Math.abs(new Date(m.d) - now) < 36e5));
+
 async function main() {
+  if (process.argv[2] === '--active') {
+    process.exitCode = active(JSON.parse(await readFile(process.argv[3], 'utf8')), Date.now()) ? 0 : 1;
+    return;
+  }
   const out = process.argv[2] || 'out/esports.json', token = process.env.PANDASCORE_TOKEN;
   if (!token) { console.log('::notice::No PANDASCORE_TOKEN secret yet, so there is nothing to fetch.'); return; }
   const now = Date.now(), raw = {};

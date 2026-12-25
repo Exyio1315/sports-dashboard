@@ -105,7 +105,7 @@ Tap any game for its own page:
 
 ## Esports data
 
-The PandaScore API needs a private token, so the page never calls it directly. A scheduled GitHub Action (`.github/workflows/esports.yml`) asks for new matches every 5 minutes (GitHub can run it late) and publishes `esports.json` to the `data` branch, which the page reads.
+The PandaScore API needs a private token, so the page never calls it directly. A scheduled GitHub Action (`.github/workflows/esports.yml`) starts every 15 minutes (GitHub can run it late), keeps refreshing every 4 minutes while a match is live or about to start, and publishes `esports.json` to the `data` branch, which the page reads.
 
 - **Setup:** create a free [PandaScore](https://pandascore.co/pricing) account, then add its token as a repository secret named `PANDASCORE_TOKEN` (Settings > Secrets and variables > Actions). To load matches right away, run **Esports matches** from the Actions tab.
 - Without the secret, the runs do nothing and the CS2 and Siege tabs say matches aren't available.
